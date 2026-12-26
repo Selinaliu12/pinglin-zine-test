@@ -10,7 +10,7 @@ let onStamp = () => {}, reading = false, token = 0, touched = false;
 const box = () => $('#book');
 export function pages(s = stop()) {
   const extra = s.guide[S.guide];
-  return [{ kind: 'title', text: s.title, intro: s.intro, when: s.when }, ...s.pages.map(p => ({ kind: p.ask ? 'ask' : 'text', ...p })), ...(extra ? [{ kind: 'guide', text: extra }] : []), { kind: 'act', text: s.act }];
+  return [{ kind: 'title', text: s.title, intro: s.intro, when: s.when }, ...s.pages.map(p => ({ kind: p.ask ? 'ask' : 'text', ...p })), ...(extra ? [{ kind: 'guide', text: extra }] : []), { kind: 'act', text: s.act, out: s.actOut }];
 }
 const at = () => Math.min(S.at[S.cur] || 0, pages().length - 1);
 const move = n => { S.at[S.cur] = Math.max(0, Math.min(pages().length - 1, n)); save(); };
@@ -24,7 +24,7 @@ export function draw() {
     text: () => `<h2 class="hd2">${p.head}</h2><p class="x ${p.spot ? 'solo' : ''}">${p.text}</p>`,
     ask: () => `<div class="lb">想一想</div><p class="q ${p.text.length > 60 ? 'long' : ''}">${p.text}</p>`,
     guide: () => `<p class="x bub">${p.text}</p>`,
-    act: () => `<div class="lb">現在試試</div><p class="q">${p.text}</p>`,
+    act: () => `<div class="lb">現在試試</div><p class="q">${p.text}</p>${p.out ? `<p class="x out">${p.out}</p>` : ''}`,
   }[p.kind]();
   const next = p.kind === 'title' ? '開始' : p.kind === 'ask' ? '想知道' : last ? (S.done[s.id] ? '去下一站' : '蓋章') : '下一頁';
   box().innerHTML = `<div class="pl"><div class="bar" aria-label="第 ${i + 1} 頁，共 ${P.length} 頁">${P.map((_, k) => `<i class="${k <= i ? 'on' : ''}"></i>`).join('')}</div><div class="top"><button id="toMap">‹ 地圖</button><span>${s.no}　${s.zh}</span><button id="au" aria-pressed="${reading}">${reading ? '停止' : '用聽的'}</button></div>${pic}<div class="words">${words}</div><div class="nav2"><button class="btn l" id="pv" ${i ? '' : 'disabled'}>上一頁</button><button class="btn" id="nx">${next}</button></div></div>`;
@@ -58,7 +58,7 @@ export const stopReading = () => { reading = false; hush(); stopSong(); };
 function speak() {
   if (!reading) return;
   if (!('speechSynthesis' in window)) { reading = false; draw(); return; }
-  const p = pages()[at()], me = ++token, t0 = performance.now(), u = new SpeechSynthesisUtterance([p.head, p.text, p.intro].filter(Boolean).join('。'));
+  const p = pages()[at()], me = ++token, t0 = performance.now(), u = new SpeechSynthesisUtterance([p.head, p.text, p.out, p.intro].filter(Boolean).join('。'));
   u.lang = 'zh-TW'; u.rate = .85;
   // 有些瀏覽器沒有語音，會不出聲就立刻回報唸完：停下來說一聲，不要一直自動翻頁
   const mute = () => { if (me !== token) return; stopReading(); const b = $('#au'); if (b) { b.textContent = '用聽的'; b.setAttribute('aria-pressed', false); } toast(MUTE); };

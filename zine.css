@@ -327,6 +327,7 @@ dialog input{margin-bottom:8px}
 /* 保坪宮「看腳」那一頁：照片對準腳，圖說移到上面，不要蓋住龜和蛇 */
 .rv img[src*="/ourGod"]{object-position:50% 100%}
 .im:has(img[src*="/ourGod"]){height:min(340px,40dvh)}.im:has(img[src*="/ourGod"]) .cap{bottom:auto;top:16px}
+.x.out{margin-top:14px}
 
 /* 測試版標示 */
 .beta{position:absolute;z-index:20;inset:0 0 auto;height:30px;margin:0;background:var(--brick);color:#fff;font:600 13px/30px var(--sans);text-align:center;white-space:nowrap}

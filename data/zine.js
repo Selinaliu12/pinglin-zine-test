@@ -8,6 +8,7 @@
 // 主線：整趟只問 START.q 一個問題。每站蓋章後用 know（你現在知道了）、lost、kept 接起來，再用 next 帶到下一站
 // when 是故事的年代，因為走路的順序不是時間順序
 // STILL：沒有對應手繪稿，不做「畫變照片」
+// act 是蓋章前的任務；actOut 是沒進館的人的替代任務，只有第 1 站有
 // way.visit 是「要不要進館」，只有第 1 站有；票價和時間會變，公開前要再查一次
 // way.go 是從上一站走過來的走法，依 OpenStreetMap 的路線寫的，還沒到現場核對
 export const CAP = {
@@ -32,7 +33,8 @@ export const CAP = {
  "ownMeal": "我們在坪林吃的一餐",
  "street1961": "老街外面的路口",
  "leaf": "示意：已經做好的包種茶葉",
- "dCarrier": "插畫，不是那張照片"
+ "dCarrier": "插畫，不是那張照片",
+ "mazu": "茶業博物館後面的茶郊媽祖"
 };
 // THEN：以前／現在的對照。左邊是 名稱-then.webp，右邊是 名稱.webp（由 tools/build_zine_then.py 產生）
 export const THEN = { street1961: ['1961', '2019'] };
@@ -49,7 +51,7 @@ export const START = {
  "src": "兩班車都從捷運新店站出發。搭車方式 2026 年 12 月查自博物館官網，班次請看站牌。",
  "home": "從觀音台下山，約 110 公尺會接到國中路，右轉再走約 220 公尺，就是坪林國中站，可以搭 923 回新店。"
 };
-export const STILL = ["dSleepy","mus1","ownTea","ourBridge","dBoots","bridgeM5","dEra0","bridgeM2","bridgeM3","dCarrier","realSnake","bridgeM4","ownHill","dAma","ownRow","dStage","ownMeal","dPray","realTurtle","dEra1","dEra2","ownRoad"];
+export const STILL = ["dSleepy","mus1","ownTea","ourBridge","dBoots","bridgeM5","dEra0","bridgeM2","bridgeM3","dCarrier","mazu","realSnake","bridgeM4","ownHill","dAma","ownRow","dStage","ownMeal","dPray","realTurtle","dEra1","dEra2","ownRoad"];
 export const STOPS = [
  {
   "id": "p1",
@@ -156,6 +158,7 @@ export const STOPS = [
    }
   ],
   "act": "如果有進館，一罐一罐聞，找出最像花的那一罐。",
+  "actOut": "沒進館的話，在門口閉上眼睛聞一聞，說出一種你聞到的味道。",
   "next": "種茶、泡茶，都要有乾淨的水。前面就有一條溪，可是用這條溪的人，不只有坪林人。",
   "src": "導覽員口述；坪林茶業博物館官網（館內介紹）；農業部（部分發酵茶、包種茶由來）；中央社（相褒歌）；YouTube teldapblog（相褒歌影片與歌詞大意）；Taipei Times 2001（博物館由來）",
   "guide": {
@@ -758,7 +761,7 @@ export const STOPS = [
    {
     "head": "對面山上的媽祖",
     "text": "現在轉身，看溪的對面。博物館後面的山上，有一尊小小的金色神像，那是保佑茶商的媽祖。石碑上說，立觀音的時候，就希望祂們能隔著溪互相看著。",
-    "spot": "mazu"
+    "img": "mazu"
    },
    {
     "head": "你走過的路，都在祂們中間",
