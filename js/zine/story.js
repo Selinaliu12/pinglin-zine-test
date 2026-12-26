@@ -18,10 +18,10 @@ const move = n => { S.at[S.cur] = Math.max(0, Math.min(pages().length - 1, n)); 
 export function draw() {
   const s = stop(), P = pages(), i = at(), p = P[i], last = i === P.length - 1;
   const art = f => `<div class="im ${p.kind === 'guide' ? 'gu' : ''}"><img class="d" src="img/zine/hand/${f}.webp" alt="${p.kind === 'guide' ? { turtle: '龜', snake: '蛇' }[f] + '說' : ''}"></div>`;
-  const pic = p.song ? song(p.song) : p.kind === 'text' ? !p.img ? '' : `<div class="im">${photo('story', p.img, s.id + p.img, CAP[p.img])}<img class="tp" src="img/zine/hand/tape${i % 3}.webp" alt="">${CAP[p.img] ? `<span class="cap">${CAP[p.img]}</span>` : ''}</div>` : art(p.kind === 'guide' ? S.guide : 's' + s.no);
+  const pic = p.song ? song(p.song) : p.kind === 'text' ? p.spot ? `<div class="im sp"><img class="d" src="img/zine/spot/${p.spot}.webp" alt=""></div>` : `<div class="im">${photo('story', p.img, s.id + p.img, CAP[p.img])}<img class="tp" src="img/zine/hand/tape${i % 3}.webp" alt="">${CAP[p.img] ? `<span class="cap">${CAP[p.img]}</span>` : ''}</div>` : art(p.kind === 'guide' ? S.guide : 's' + s.no);
   const words = {
     title: () => `<div class="lb">${s.lede}</div><h2 class="q">${p.text}</h2><p class="era">故事的時間：${p.when}</p><p class="x intro">${p.intro}</p>`,
-    text: () => `<h2 class="hd2">${p.head}</h2><p class="x ${p.img || p.song ? '' : 'solo'}">${p.text}</p>`,
+    text: () => `<h2 class="hd2">${p.head}</h2><p class="x ${p.spot ? 'solo' : ''}">${p.text}</p>`,
     ask: () => `<div class="lb">想一想</div><p class="q ${p.text.length > 60 ? 'long' : ''}">${p.text}</p>`,
     guide: () => `<p class="x bub">${p.text}</p>`,
     act: () => `<div class="lb">現在試試</div><p class="q">${p.text}</p>`,
@@ -35,6 +35,7 @@ export function draw() {
   $('#au').onclick = () => { if (flipState.swiped) return; if (reading) { stopReading(); draw(); watch(box()); } else askFirst(listen); };
   box().style.setProperty('--pages', 3 + 5 * (1 - i / (P.length - 1)) + 'px');
   const nk = P[i + 1]?.kind === 'text' && P[i + 1].img;
+  if (P[i + 1]?.spot) new Image().src = `img/zine/spot/${P[i + 1].spot}.webp`;
   if (nk) for (const f of files(nk)) new Image().src = f;
 }
 const listen = () => { reading = true; hush(); draw(); watch(box()); speak(); };
