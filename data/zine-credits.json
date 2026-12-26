@@ -5,6 +5,14 @@
    "zh": "茶業博物館",
    "photos": [
     {
+     "k": "story/mus1",
+     "title": "Pinglin Tea Museum entrance 20121029",
+     "artist": "lienyuan lee",
+     "license": "CC BY 3.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Pinglin_Tea_Museum_entrance_20121029.jpg",
+     "drawn": false
+    },
+    {
      "k": "story/leaf",
      "title": "Spring pouchong tea leaves on plate",
      "artist": "Richard Corner",
@@ -43,14 +51,6 @@
      "license": "CC BY-SA 4.0",
      "page": "https://commons.wikimedia.org/wiki/File:2022_Tea_plantations_at_ZhangKongZi_Pinglin_District.jpg",
      "drawn": true
-    },
-    {
-     "k": "story/mus1",
-     "title": "Pinglin Tea Museum entrance 20121029",
-     "artist": "lienyuan lee",
-     "license": "CC BY 3.0",
-     "page": "https://commons.wikimedia.org/wiki/File:Pinglin_Tea_Museum_entrance_20121029.jpg",
-     "drawn": false
     }
    ]
   },

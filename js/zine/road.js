@@ -1,14 +1,16 @@
 // 走路：出發前看走法 → 路上一個一個遇 → 快到了。故事聽完蓋章後，直接接到下一段路
-import { STOPS } from '../../data/zine.js';
+import { START, STOPS } from '../../data/zine.js';
 import { ROAD } from '../../data/zine-road.js';
-import { LEGS } from '../../data/zine-legs.js';
+import { BUS, LEGS } from '../../data/zine-legs.js';
 import { S, count, save, stop } from './store.js';
-import { $ } from './util.js';
+import { $, toast } from './util.js';
 import { photo, watch } from './reveal.js';
 import { closeup, mins, nextStop, pick } from './map.js';
 import { stamp } from './pass.js';
-import { askFirst } from './story.js';
+import { askFirst, MUTE } from './story.js';
 const WHO = { turtle: '龜', snake: '蛇' };
+// 嚮導本人站在上面，話放在對話框裡。故事裡的嚮導頁也用同一個對話框
+const teller = m => (WHO[S.guide] ? `<div class="who"><img src="img/zine/hand/${S.guide}.webp" alt="${WHO[S.guide]}"><button class="lk" id="hear">用聽的</button></div><p class="x bub">${m.text}</p>` : `<div class="lb">${m.name}<button class="lk" id="hear">用聽的</button></div><p class="x">${m.text}</p>`);
 const meetsOf = s => ROAD[s.id]?.meets || [];
 const far = m => `約 ${Math.max(10, Math.round(m / 10) * 10)} 公尺`;
 const shot = m => (m.img ? `<figure class="shot"><img src="img/zine/road/${m.img}.webp" alt="${m.cap}"><figcaption>${m.cap}</figcaption></figure>` : '');
@@ -20,7 +22,7 @@ const quiet = () => { try { speechSynthesis.cancel(); } catch {} };
 function say(t, b) {
   if (!('speechSynthesis' in window)) { b.hidden = true; return; }
   if (speechSynthesis.speaking) { quiet(); b.textContent = '用聽的'; return; }
-  askFirst(() => { const u = new SpeechSynthesisUtterance(t); u.lang = 'zh-TW'; u.rate = .85; u.onend = u.onerror = () => { b.textContent = '用聽的'; }; b.textContent = '停止'; speechSynthesis.speak(u); });
+  askFirst(() => { const u = new SpeechSynthesisUtterance(t); u.lang = 'zh-TW'; u.rate = .85; const t0 = performance.now(); u.onend = () => { b.textContent = '用聽的'; if (performance.now() - t0 < 300) toast(MUTE); }; u.onerror = e => { b.textContent = '用聽的'; if (!['interrupted', 'canceled'].includes(e.error)) toast(MUTE); }; b.textContent = '停止'; speechSynthesis.speak(u); });
 }
 const step = () => Math.min(S.rd[stop().id] || 0, meetsOf(stop()).length + 1);
 function to(n) { quiet(); S.rd[stop().id] = n; save(); renderWay(); $('.wayIn').focus({ preventScroll: true }); }
@@ -38,18 +40,26 @@ const how = t => (t.length > 1 ? `<ol class="go how">${t.map(x => `<li>${x}</li>
 const leg = n => `<details class="leg"><summary>看這段路的地圖</summary><div class="close">${closeup(n)}</div></details>`;
 const visit = v => (v ? `<div class="visit"><h3>${v.ask}</h3>${v.text.map(t => `<p>${t}</p>`).join('')}<p class="d">${v.src}</p>${v.links.map(([t, u]) => `<a class="gm" href="${u}" target="_blank" rel="noopener">${t}</a>`).join('')}</div>` : '');
 
+// 下車後：先認識坪林、帶上一個問題，再走到第 1 站
+function renderStart() {
+  $('#way').innerHTML = `<div class="top"><button id="wayBack">‹ 地圖</button><span>下車後</span></div><div class="wayIn" tabindex="-1"><h2>先認識坪林</h2>${START.say.map(t => `<p class="x">${t}</p>`).join('')}<p class="bigq">${START.q.replace('，', '，<br>')}</p><p class="x">${START.tail}</p><h3>你搭哪一班車來？</h3>${START.bus.map((b, i) => `<details class="leg bus" name="bus" ${i ? '' : 'open'}><summary>${b.name}，在${b.stop}下車</summary><p class="d">走到博物館約 ${b.m} 公尺，${mins(b.m)} 分鐘（推估）</p><div class="close">${closeup(0, BUS[b.k], b.stop)}</div><ol class="go">${b.go.map(t => `<li>${t}</li>`).join('')}</ol></details>`).join('')}<p class="d">${START.src}走法是看地圖寫的，和現場不一樣時，以現場的路為準。</p></div><button class="btn" id="toOne">去第 1 站：${STOPS[0].zh}</button>`;
+  $('#wayBack').onclick = () => { location.hash = 'map'; };
+  $('#toOne').onclick = () => to(1);
+}
+
 export function renderWay() {
+  if (!S.cur && !step()) return renderStart();
   const s = stop(), n = S.cur, M = meetsOf(s), k = step(), m = M[k - 1], end = k > M.length || !M.length;
   const top = (b, r) => `<div class="top"><button id="wayBack">${b}</button><span>${r}</span></div>`;
   let html;
-  if (!k) {
+  if (!k || !n) {
     const go = `https://www.google.com/maps/dir/?api=1&destination=${LEGS[n].geo.join(',')}&travelmode=${n ? 'walking' : 'transit'}`;
-    html = `${top('‹ 地圖', n ? `第 ${n} 站 → 第 ${n + 1} 站` : '起點')}<div class="wayIn" tabindex="-1"><h2>${n ? `從${STOPS[n - 1].zh}走到${s.zh}` : `先到${s.zh}`}</h2><div class="d">${s.metres ? `${s.metres} 公尺，約 ${mins(s.metres)} 分鐘（推估）${M.length ? `，路上會遇到 ${M.length} 樣東西` : ''}` : '這裡是起點'}</div><div class="close">${closeup(n)}</div><ol class="go">${s.way.go.map(t => `<li>${t}</li>`).join('')}</ol><a class="gm" href="${go}" target="_blank" rel="noopener">不確定方向？用 Google 地圖帶路</a>${M.length ? '' : `<h3>到了會看到這個</h3>${arrive(s, n)}${visit(s.way.visit)}`}<p class="d">走法是看地圖寫的，和現場不一樣時，以現場的路為準。</p></div>${M.length ? '<button class="btn" id="onRoad">出發</button>' : '<button class="btn" id="arrived">我到了，聽故事</button>'}`;
+    html = `${top(n ? '‹ 地圖' : '‹ 下車後', n ? `第 ${n} 站 → 第 ${n + 1} 站` : '起點')}<div class="wayIn" tabindex="-1"><h2>${n ? `從${STOPS[n - 1].zh}走到${s.zh}` : `先到${s.zh}`}</h2><div class="d">${s.metres ? `${s.metres} 公尺，約 ${mins(s.metres)} 分鐘（推估）${M.length ? `，路上會遇到 ${M.length} 樣東西` : ''}` : '這裡是起點'}</div><div class="close">${closeup(n)}</div><ol class="go">${s.way.go.map(t => `<li>${t}</li>`).join('')}</ol><a class="gm" href="${go}" target="_blank" rel="noopener">不確定方向？用 Google 地圖帶路</a>${M.length ? '' : `<h3>到了會看到這個</h3>${arrive(s, n)}${visit(s.way.visit)}`}<p class="d">走法是看地圖寫的，和現場不一樣時，以現場的路為準。</p></div>${M.length ? '<button class="btn" id="onRoad">出發</button>' : '<button class="btn" id="arrived">我到了，聽故事</button>'}`;
   } else if (end) {
     html = `${top('‹ 上一個', '快到了')}<div class="wayIn" tabindex="-1">${trail(s, n, k)}<h2>再走${far(s.metres - M.at(-1).at)}，就是${s.zh}</h2>${how([ROAD[s.id].last])}${leg(n)}${arrive(s, n)}</div><button class="btn" id="arrived">我到了，聽故事</button>`;
   } else {
     const d = m.at - (M[k - 2]?.at || 0);
-    html = `${top(k > 1 ? '‹ 上一個' : '‹ 走法', `路上 ${k} / ${M.length}`)}<div class="wayIn" tabindex="-1">${trail(s, n, k)}${how(m.go)}<p class="d walk">這一段${far(d)}，走到了停下來，再看手機。</p>${leg(n)}<p class="find">${m.find}</p>${shot(m)}<div class="told" id="told" hidden><div class="lb">${WHO[S.guide] ? WHO[S.guide] + '告訴你' : m.name}<button class="lk" id="hear">用聽的</button></div><p class="x">${m.text}</p></div></div><button class="btn" id="found">${/[？?]$/.test(m.find) ? '看好了，告訴我' : '找到了'}</button><button class="lk skip" id="skip">沒看到，先聽故事</button>`;
+    html = `${top(k > 1 ? '‹ 上一個' : '‹ 走法', `路上 ${k} / ${M.length}`)}<div class="wayIn" tabindex="-1">${trail(s, n, k)}${how(m.go)}<p class="d walk">這一段${far(d)}，走到了停下來，再看手機。</p>${leg(n)}<p class="find">${m.find}</p>${shot(m)}<div class="told ${WHO[S.guide] ? 'by' : ''}" id="told" hidden>${teller(m)}</div></div><button class="btn" id="found">${/[？?]$/.test(m.find) ? '看好了，告訴我' : '找到了'}</button><button class="lk skip" id="skip">沒看到，先聽故事</button>`;
   }
   $('#way').innerHTML = html;
   $('#wayBack').onclick = () => { quiet(); if (k) to(k - 1); else location.hash = 'map'; };
@@ -64,13 +74,17 @@ export function renderWay() {
   watch($('#way'));
 }
 
+// 這一站學到什麼，坪林在這裡失去和留下什麼。蓋章後和坪林誌的文章共用
+export const learned = s => `<div class="learn"><div class="lb">你現在知道了</div><p class="x">${s.know}</p><dl><dt>失去</dt><dd>${s.lost}</dd><dt>留下</dt><dd>${s.kept}</dd></dl></div>`;
+
 // 蓋完章：這一站結束，接下來往哪裡走、路上有什麼
 export function renderNext(fresh) {
   const i = S.cur, s = stop(), n = nextStop();
   if (!S.done[s.id]) { location.replace('#map'); return; }
   const t = STOPS[n], M = t ? meetsOf(t) : [];
-  $('#next').innerHTML = `<div class="got ${fresh ? 'new' : ''}">${stamp(s, i)}<p>${s.zh}，走完了</p><small>${n < 0 ? '七個章都有了' : `有 ${count()} 個章，還有 ${7 - count()} 站`}</small></div>${t ? `<div class="then2"><div class="lb">接下來</div><h2>走到${t.zh}</h2><p class="d">${t.metres ? `${n - 1 === i ? '' : `從${STOPS[n - 1].zh}出發，`}${t.metres} 公尺，約 ${mins(t.metres)} 分鐘（推估）` : '回到坪林誌的第 1 站'}</p>${M.length ? `<p class="mt">路上會遇到</p><ul>${M.map(m => `<li>${m.name}</li>`).join('')}</ul>` : ''}</div><button class="btn" id="goOn">繼續走</button><div class="two"><button class="lk" id="rest">先休息，看護照</button><button class="lk" id="look">回頭看這一站</button></div>` : `<div class="then2"><h2>你走完坪林了</h2><p class="d">從一片茶葉開始，走到山頂的觀音。放幾張今天的照片，做一頁自己的坪林。</p></div><button class="btn" id="goOn">做我的那一頁</button><div class="two"><button class="lk" id="rest">看護照</button><button class="lk" id="look">看走過的紀錄</button></div>`}`;
+  $('#next').innerHTML = `<div class="got ${fresh ? 'new' : ''}">${stamp(s, i)}<p>${s.zh}，走完了</p><small>${n < 0 ? '七個章都有了' : `有 ${count()} 個章，還有 ${7 - count()} 站`}</small></div>${learned(s)}${t ? `<div class="then2"><div class="lb">接下來</div>${n === i + 1 ? `<p class="x">${s.next}</p>` : ''}<h2>走到${t.zh}</h2><p class="d">${t.metres ? `${n - 1 === i ? '' : `從${STOPS[n - 1].zh}出發，`}${t.metres} 公尺，約 ${mins(t.metres)} 分鐘（推估）` : '回到坪林誌的第 1 站'}</p>${M.length ? `<p class="mt">路上會遇到</p><ul>${M.map(m => `<li>${m.name}</li>`).join('')}</ul>` : ''}</div><button class="btn" id="goOn">繼續走</button><div class="two"><button class="lk" id="rest">先休息，看護照</button><button class="lk" id="look">回頭看這一站</button></div>` : `<div class="then2"><div class="lb">下車時的問題</div><p class="bigq">${START.q.replace('，', '，<br>')}</p><p class="x">${START.ans}</p><h2>你走完坪林了</h2><p class="d">${s.id === 'p7' ? START.home : ''}回去以前，可以放幾張今天的照片，做一頁自己的坪林。</p></div><button class="btn" id="goOn">做我的那一頁</button><div class="two"><button class="lk" id="rest">看護照</button><button class="lk" id="toWall">貼到分享牆</button><button class="lk" id="look">看走過的紀錄</button></div>`}`;
   $('#goOn').onclick = () => { if (t) { pick(n); S.rd[t.id] = 0; save(); location.hash = 'way'; } else location.hash = 'mine'; };
+  $('#toWall')?.addEventListener('click', () => { location.hash = 'wall'; });
   $('#rest').onclick = () => { location.hash = 'pass'; };
   $('#look').onclick = () => { location.hash = n < 0 ? 'zine' : 'zine-' + s.id; };
 }

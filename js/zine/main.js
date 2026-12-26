@@ -12,6 +12,7 @@ import * as era from './era.js';
 import { renderGuide } from './guide.js';
 import * as zine from './zine.js';
 import * as mine from './mine.js';
+import * as wall from './wall.js';
 import { renderSet, renderCredits } from './set.js';
 let fresh = null, homeReady = false;
 const DRAW = {
@@ -22,6 +23,7 @@ const DRAW = {
   map: renderMap,
   way: renderWay,
   mine: mine.open,
+  wall: wall.open,
   set: renderSet,
   credits: renderCredits,
   story() { story.open(stamped); },
@@ -33,7 +35,7 @@ function show() {
   let [n, sub] = location.hash.slice(1).split('-'); if (!DRAW[n]) n = 'home';
   finishFlip(); story.stopReading(); $$('dialog[open]').forEach(d => d.close());
   $$('.screen').forEach(s => s.classList.toggle('on', s.id === 's-' + n));
-  const tabs = n === 'map' || n === 'pass' || n === 'zine'; $('#tabs').classList.toggle('on', tabs);
+  const tabs = ['map', 'pass', 'zine', 'wall'].includes(n); $('#tabs').classList.toggle('on', tabs);
   $$('[data-tab]').forEach(b => b.setAttribute('aria-current', b.dataset.tab === n ? 'page' : 'false'));
   if (!['home', 'mine', 'set', 'credits'].includes(n) && (!S.started || S.last !== n)) { S.started = true; S.last = n; save(); }
   DRAW[n](n === 'pass' ? undefined : sub);
@@ -42,7 +44,7 @@ function show() {
 const goOn = () => { if (S.done[stop().id] && nextStop() >= 0) pick(nextStop()); };
 $$('[data-tab]').forEach(b => { b.onclick = () => { if (b.dataset.tab === 'map' && location.hash !== '#map') goOn(); location.hash = b.dataset.tab; }; });
 $('#cover').onclick = () => { location.hash = 'home'; };
-story.init(); era.init(); zine.init(); mine.init();
+story.init(); era.init(); zine.init(); mine.init(); wall.init();
 addEventListener('hashchange', show);
 // 第二次打開，直接回到上次的地方
 if (!location.hash && S.started && S.last) { if (S.last === 'map') goOn(); history.replaceState(null, '', '#' + S.last); }

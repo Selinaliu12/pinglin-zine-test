@@ -256,6 +256,66 @@ dialog input{margin-bottom:8px}
 .next .btn{flex:none}.two{display:flex;justify-content:space-between;flex:none;font-size:15px}
 @media(prefers-reduced-motion:reduce){.told,.got.new svg{animation:none}}
 
+/* 站點介紹、每頁提要、歌 */
+.words .intro{margin-top:14px}.art .intro{margin:0 0 18px;font-size:17px;line-height:1.75}
+.hd2{font:23px/1.35 var(--hand);color:var(--brick);margin:0 0 6px;text-wrap:balance}
+.song{flex:none;margin:6px 2px 14px}
+.tv{height:min(236px,33dvh);min-height:214px;border:7px solid #fff;box-shadow:0 2px 6px #2b2d3338}
+.tv iframe{display:block;width:100%;height:100%;border:0}
+.play{width:100%;height:100%;border:0;background:#e6ecdc;color:var(--ink);font:25px/1.3 var(--hand);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;cursor:pointer}
+.play i{width:66px;height:66px;border-radius:50%;background:var(--brick);position:relative}.play i::after{content:"";position:absolute;left:26px;top:20px;border:solid transparent;border-width:13px 0 13px 20px;border-left-color:#fff}
+.play:focus-visible{outline:3px solid var(--blue);outline-offset:-3px}
+.song p{margin:4px 0 0;font-size:14px;line-height:1.6;color:var(--mut)}.song a{color:var(--blue);text-underline-offset:3px;display:inline-block;padding:4px 0}
+@media(max-height:700px){.hd2{font-size:21px}.words .intro{margin-top:8px}.song{margin:0 2px 8px}}
+
+/* 主線：下車後、年代、失去與留下 */
+.era{font-size:14.5px;line-height:1.5;color:var(--mut)}.words .era{margin-top:4px}.words .era+.intro{margin-top:8px}
+.way .x{margin:10px 0 0}.bigq{font:27px/1.45 var(--hand);color:var(--brick);margin:14px 0 4px;text-wrap:balance}
+.bus{border-top:1px solid var(--line);margin:0;padding-bottom:8px}.bus summary{font-size:18px;font-weight:600;min-height:50px}.bus .go{margin-top:8px}
+.learn{border-top:2px solid var(--ink);padding-top:12px;margin-top:16px}.learn .x{margin:0}.learn .lb{margin:0}
+.learn dl{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;margin:12px 0 0;font-size:16.5px;line-height:1.55}
+.learn dt{font:20px/1.3 var(--hand);color:var(--brick)}.learn dt:nth-of-type(2){color:#3f7a4e}.learn dd{margin:0}
+.next .got svg{width:min(110px,15dvh)}.next .got{margin:0}.then2 .x{margin:0 0 12px}.then2 .bigq{margin-top:0}
+/* 浮著的按鈕要墊一層紙，後面的字才不會從按鈕邊緣和下方露出來 */
+.next{--gap:calc(10px + env(safe-area-inset-bottom));padding-bottom:0}.two{padding-bottom:var(--gap)}
+.next .btn{position:sticky;bottom:var(--gap);z-index:2;margin-bottom:var(--gap);background:url(img/zine/hand/btn.webp) center/100% 100% no-repeat,var(--paper) var(--h);box-shadow:0 var(--gap) 0 var(--paper)}
+#s-guide{overflow-x:clip}
+
+/* 徽章 */
+.sts svg.badge{width:min(112px,15dvh);opacity:.28}.sts .on svg.badge{opacity:1;filter:drop-shadow(0 2px 2px #2b2d3340)}.badge text{font-family:var(--hand)}
+.next .got svg.badge{width:min(168px,22dvh);filter:drop-shadow(0 3px 4px #2b2d3345)}
+
+/* 嚮導的對話框：尾巴指向上面的龜或蛇 */
+.bub{position:relative;background:#fffdf7;border:2px solid var(--ink);border-radius:18px 22px 16px 24px/20px 16px 24px 18px;padding:12px 16px 14px;margin:12px 1px 2px!important}
+.bub::before{content:"";position:absolute;top:-10px;left:var(--tail,58px);width:16px;height:16px;background:inherit;border:solid var(--ink);border-width:2px 0 0 2px;transform:rotate(45deg) skew(12deg,12deg)}
+.im.gu{height:min(230px,27dvh);margin-bottom:2px}.im.gu+.words{--tail:calc(50% - 8px)}
+.told.by{border-top:0;padding-top:0}.who{display:flex;justify-content:space-between;align-items:center}.who img{height:84px;max-width:140px;object-fit:contain;margin-left:8px}
+
+/* 分享牆：雜誌跨頁 */
+#s-wall{bottom:calc(56px + env(safe-area-inset-bottom));background:#fefefc}
+.wall{flex:1;min-height:0;overflow:auto;scrollbar-width:none;padding:calc(22px + env(safe-area-inset-top)) 18px 104px}
+.mast2{margin-bottom:26px}.mast2 h2{font-size:32px}.mast2 p{margin:2px 0 0;font-size:16px;line-height:1.55}.mast2 .mut{font-size:14px;color:var(--mut)}
+.board{position:relative}
+.shotB{position:absolute;padding:0;border:3px solid #fff;background:#e9e7e1;box-shadow:0 0 0 .5px #2b2d3366,1px 2px 6px #2b2d3340}
+.shotB img{display:block;width:100%;height:100%;object-fit:cover}
+.shotN{position:absolute;cursor:pointer;text-align:left;color:var(--ink)}.shotN p{margin:0;font:20px/1.55 var(--hand);letter-spacing:.02em;overflow-wrap:anywhere}
+.shotN small{display:block;margin-top:5px;font-size:12.5px;line-height:1.45;color:var(--mut);overflow-wrap:anywhere}
+.shotB.new{animation:pinned .45s ease-out}@keyframes pinned{from{opacity:0;transform:translateY(10px)}}
+@media(prefers-reduced-motion:reduce){.shotB.new{animation:none}}
+#wallMore{display:block;margin:26px auto 0}#wallMore[hidden]{display:none}
+#pinNew{position:absolute;z-index:4;left:18px;bottom:10px;width:calc(100% - 36px)}
+.cardD{max-height:92dvh;overflow:auto}.cardD .lk{display:block;margin:4px auto 0}
+.front{background:#fffefa;padding:9px 9px 26px;box-shadow:0 2px 7px #2b2d3340;transform:rotate(-1deg);margin:4px 4px 16px}.front img{display:block;width:100%;max-height:44dvh;object-fit:contain;background:#eee8da}
+.post{display:grid;grid-template-columns:1.25fr 1fr;background:#fffefa;border:1px solid var(--line);padding:14px 12px;margin:0 2px 14px;box-shadow:0 2px 6px #2b2d3326}
+.post .msg{border-right:1px solid var(--line);padding-right:12px;min-width:0}.post .msg p{margin:0;font:20px/32px var(--hand);overflow-wrap:anywhere;min-height:128px;background:repeating-linear-gradient(#0000 0 31px,var(--line) 31px 32px)}
+.post .adr{padding-left:12px;min-width:0}.post .adr svg{display:block;width:78px;margin:0 0 6px auto}.post .adr p{margin:0;font:16px/27px var(--hand);border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+.pick{display:block;width:min(220px,62%);margin:4px auto 14px;border:0;background:#fffefa;padding:8px 8px 24px;box-shadow:0 2px 8px #2b2d3345;transform:rotate(-1.2deg)}
+.pick span{display:grid;place-items:center;aspect-ratio:1;background:#ece6d8;font:20px/1.5 var(--hand)}.pick img{display:block;width:100%;max-height:30dvh;object-fit:contain}
+#pinForm label{display:block;font-size:15px;margin-bottom:10px}#pinForm textarea,#pinForm select,#pinForm input:not([type=checkbox]){display:block;width:100%;min-height:46px;border:1.5px solid var(--ink);border-radius:5px 8px 4px 7px;background:#fffefa;color:var(--ink);font:18px/1.45 var(--hand);padding:8px 10px;margin:4px 0 0;resize:none}
+#pinForm textarea:focus-visible,#pinForm select:focus-visible{outline:3px solid var(--blue);outline-offset:1px}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:10px}#pinForm .yes{display:flex;align-items:center;gap:10px;min-height:44px;margin:0}.yes input{width:22px;height:22px;flex:none;margin:0;accent-color:var(--brick)}
+#pinForm .mut{font-size:14px;line-height:1.55;color:var(--mut);margin:0 0 8px}#pinForm .err{color:var(--brick);margin:0 0 6px}#pinForm .err:empty{display:none}#pinOk:disabled{opacity:.45}
+
 /* 測試版標示 */
 .beta{position:absolute;z-index:20;inset:0 0 auto;height:30px;margin:0;background:var(--brick);color:#fff;font:600 13px/30px var(--sans);text-align:center;white-space:nowrap}
 .screen{top:30px}.toast{top:44px}

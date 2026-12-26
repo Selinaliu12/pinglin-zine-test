@@ -9,7 +9,7 @@ const day = d => `${d.getFullYear()}.${d.getMonth() + 1}.${d.getDate()}`;
 const canvas = (w, h) => Object.assign(document.createElement('canvas'), { width: w, height: h });
 
 // 縮小照片，再找出重點在哪裡、清不清楚，裁切時才不會切掉主角
-async function read(f) {
+export async function read(f) {
   const u = URL.createObjectURL(f), im = await load(u); URL.revokeObjectURL(u);
   if (!im?.naturalWidth) return null;
   const k = Math.min(1, 1280 / Math.max(im.naturalWidth, im.naturalHeight)), c = canvas(Math.max(1, Math.round(im.naturalWidth * k)), Math.max(1, Math.round(im.naturalHeight * k))), x = c.getContext('2d');

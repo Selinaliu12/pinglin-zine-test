@@ -36,7 +36,7 @@ function sheet(host, pg, { w, h, R, n = 6, th = .13 }) {
 // 把目前這一頁拍成一張不會動的紙
 function snap(box) {
   const c = box.cloneNode(true);
-  $$('.flip', c).forEach(x => x.remove());
+  $$('.flip, iframe', c).forEach(x => x.remove()); // 播放器不能跟著複製，不然會重播好幾次
   $$('.rv:not(.then)', c).forEach(x => { const on = x.classList.contains('done'), im = on ? $('.ph2', x) : $('img:not(.ph2)', x); x.replaceChildren(im); im.className = ''; });
   // 可以上下捲的頁面：照目前捲到的位置定住，看不到的段落拿掉，翻起來才順
   const sc = $(':scope > .scr', box), sc2 = $(':scope > .scr', c);

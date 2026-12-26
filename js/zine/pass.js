@@ -5,7 +5,8 @@ import { $, $$ } from './util.js';
 import { pick } from './map.js';
 const TILT = [-7, 5, -3, 4, -5, 6, -2];
 export const day = t => { const d = new Date(t); return `${d.getFullYear()}.${d.getMonth() + 1}.${d.getDate()}`; };
-export const stamp = (s, i) => `<svg viewBox="0 0 100 100" style="rotate:${TILT[i]}deg" aria-hidden="true"><g fill="none" stroke="${s.stamp.color}" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round">${s.stamp.frame}${s.stamp.pic}</g><text x="50" y="${s.stamp.y}" text-anchor="middle" font-size="${s.stamp.text.length > 4 ? 10.5 : 16}" fill="${s.stamp.color}">${s.stamp.text}</text></svg>`;
+// 徽章的圖由 tools/make_badges.py 產生，站名疊在布條上
+export const stamp = (s, i) => `<svg class="badge" viewBox="0 0 100 100" style="rotate:${TILT[i]}deg" aria-hidden="true"><image href="img/zine/badge/${s.id}.webp" width="100" height="100"/><text x="50" y="88" text-anchor="middle" font-size="${s.zh.length > 4 ? 11.5 : 12.5}" fill="#2b2d33">${s.zh}</text></svg>`;
 export function renderPass() {
   const n = count(), who = { turtle: '同行的是龜', snake: '同行的是蛇', none: '自己走' }[S.guide];
   const next = STOPS.findIndex(s => !S.done[s.id]);

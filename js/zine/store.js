@@ -1,9 +1,13 @@
 // 進度存在這台手機的瀏覽器裡（和舊系統分開存，不會互相影響）
 import { STOPS } from '../../data/zine.js';
 const KEY = 'pinglin.zine';
-const DEF = { cur: 0, at: {}, rd: {}, done: {}, guide: 'none', sound: true, started: false };
+const DEF = { cur: 0, at: {}, rd: {}, done: {}, guide: 'none', sound: true, started: false, v: 2 };
+// 第 2 版：第 1 站前面多了兩頁介紹，博物館由來搬到前面。舊進度的頁碼往後挪，才會停在原本那一段
+export const moved = at => (at?.[0] ? { ...at, 0: at[0] + (at[0] < 12 ? 3 : 2) } : at || {});
 let saved = {};
 try { saved = JSON.parse(localStorage.getItem(KEY)) || {}; } catch {}
+if (saved.at && !(saved.v >= 2)) saved.at = moved(saved.at);
+saved.v = 2;
 export const S = { ...DEF, ...saved };
 if (!STOPS[S.cur]) S.cur = 0;
 let after = () => {};

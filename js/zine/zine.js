@@ -3,10 +3,11 @@ import { CAP, STOPS } from '../../data/zine.js';
 import { S, count } from './store.js';
 import { $, $$ } from './util.js';
 import { photo, watch } from './reveal.js';
+import { song } from './song.js';
 import { flip, hand, finishFlip, flipState } from './flip.js';
 import { nextStop, pick } from './map.js';
 import { day } from './pass.js';
-import { roadNotes, roadSrc } from './road.js';
+import { learned, roadNotes, roadSrc } from './road.js';
 let at = -1; // -1 是目錄，其他是第幾篇
 const box = () => $('#zineBook'), opened = () => STOPS.map((_, i) => i).filter(i => S.done[STOPS[i].id]);
 const scroller = () => $(':scope > .scr', box());
@@ -22,8 +23,8 @@ function toc() {
 }
 function article(i) {
   const s = STOPS[i], n = nextStop(), first = s.pages.find(p => p.img).img, pic = k => photo('story', k, 'z' + s.id + k, CAP[k]), cap = k => (CAP[k] ? `<span class="cap2">${CAP[k]}</span>` : '');
-  const body = s.pages.map(p => { const g = !p.img || p.img === first ? '' : `<div class="g">${pic(p.img)}${cap(p.img)}</div>`; return g + `<p class="${p.ask ? 'qq' : ''}">${p.text}</p>`; }).join('');
-  box().innerHTML = `<div class="scr art" tabindex="0"><div class="top"><button id="toToc">‹ 目錄</button><span>第 ${s.no} 篇</span></div><div class="lead">${pic(first)}<div class="vt">${s.lede}</div><img class="b" src="img/zine/hand/s${s.no}.webp" alt=""></div><h2>${s.title.replace(s.mark, `<span class="hi">${s.mark}</span>`)}</h2><p class="when">你在 ${day(S.done[s.id])} 走過${s.zh}</p>${body}${roadNotes(s)}<p class="src">內容來源：${s.src}${roadSrc(s)}</p><button class="btn" id="onward">${n >= 0 ? `去下一站：${STOPS[n].zh}` : '做我的那一頁'}</button></div>`;
+  const body = s.pages.map(p => { const g = !p.img || p.img === first ? '' : `<div class="g">${pic(p.img)}${cap(p.img)}</div>`; return g + (p.song ? song(p.song) : '') + (p.head ? `<h3>${p.head}</h3>` : '') + `<p class="${p.ask ? 'qq' : ''}">${p.text}</p>`; }).join('');
+  box().innerHTML = `<div class="scr art" tabindex="0"><div class="top"><button id="toToc">‹ 目錄</button><span>第 ${s.no} 篇</span></div><div class="lead">${pic(first)}<div class="vt">${s.lede}</div><img class="b" src="img/zine/hand/s${s.no}.webp" alt=""></div><h2>${s.title.replace(s.mark, `<span class="hi">${s.mark}</span>`)}</h2><p class="when">你在 ${day(S.done[s.id])} 走過${s.zh}</p><p class="era">故事的時間：${s.when}</p><p class="intro">${s.intro}</p>${body}${learned(s)}${roadNotes(s)}<p class="src">內容來源：${s.src}${roadSrc(s)}</p><button class="btn" id="onward">${n >= 0 ? `去下一站：${STOPS[n].zh}` : '做我的那一頁'}</button></div>`;
   $('#onward').onclick = () => { if (flipState.swiped) return; if (n >= 0) pick(n); location.hash = n >= 0 ? 'way' : 'mine'; };
   $('#toToc').onclick = () => { if (flipState.swiped) return; history.replaceState(null, '', '#zine'); go(-1, -1); };
 }
