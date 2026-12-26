@@ -321,6 +321,8 @@ dialog input{margin-bottom:8px}
 .pick{display:block;width:min(220px,62%);margin:4px auto 14px;border:0;background:#fffefa;padding:8px 8px 24px;box-shadow:0 2px 8px #2b2d3345;transform:rotate(-1.2deg)}
 .pick span{display:grid;place-items:center;aspect-ratio:1;background:#ece6d8;font:20px/1.5 var(--hand)}.pick img{display:block;width:100%;max-height:30dvh;object-fit:contain}
 #pinForm label{display:block;font-size:15px;margin-bottom:10px}#pinForm textarea,#pinForm select,#pinForm input:not([type=checkbox]){display:block;width:100%;min-height:46px;border:1.5px solid var(--ink);border-radius:5px 8px 4px 7px;background:#fffefa;color:var(--ink);font:18px/1.45 var(--hand);padding:8px 10px;margin:4px 0 0;resize:none}
+/* 選檔欄位要藏起來，點上面的照片框才會打開 */
+#pinForm input[type=file][hidden]{display:none}
 #pinForm textarea:focus-visible,#pinForm select:focus-visible{outline:3px solid var(--blue);outline-offset:1px}
 .duo{display:grid;grid-template-columns:1fr 1fr;gap:10px}#pinForm .yes{display:flex;align-items:center;gap:10px;min-height:44px;margin:0}.yes input{width:22px;height:22px;flex:none;margin:0;accent-color:var(--brick)}
 #pinForm .mut{font-size:14px;line-height:1.55;color:var(--mut);margin:0 0 8px}#pinForm .err{color:var(--brick);margin:0 0 6px}#pinForm .err:empty{display:none}#pinOk:disabled{opacity:.45}
