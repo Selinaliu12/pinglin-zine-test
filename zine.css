@@ -324,6 +324,9 @@ dialog input{margin-bottom:8px}
 #pinForm textarea:focus-visible,#pinForm select:focus-visible{outline:3px solid var(--blue);outline-offset:1px}
 .duo{display:grid;grid-template-columns:1fr 1fr;gap:10px}#pinForm .yes{display:flex;align-items:center;gap:10px;min-height:44px;margin:0}.yes input{width:22px;height:22px;flex:none;margin:0;accent-color:var(--brick)}
 #pinForm .mut{font-size:14px;line-height:1.55;color:var(--mut);margin:0 0 8px}#pinForm .err{color:var(--brick);margin:0 0 6px}#pinForm .err:empty{display:none}#pinOk:disabled{opacity:.45}
+/* 保坪宮「看腳」那一頁：照片對準腳，圖說移到上面，不要蓋住龜和蛇 */
+.rv img[src*="/ourGod"]{object-position:50% 100%}
+.im:has(img[src*="/ourGod"]){height:min(340px,40dvh)}.im:has(img[src*="/ourGod"]) .cap{bottom:auto;top:16px}
 
 /* 測試版標示 */
 .beta{position:absolute;z-index:20;inset:0 0 auto;height:30px;margin:0;background:var(--brick);color:#fff;font:600 13px/30px var(--sans);text-align:center;white-space:nowrap}
