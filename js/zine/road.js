@@ -5,6 +5,7 @@ import { BUS, LEGS } from '../../data/zine-legs.js';
 import { S, count, save, stop } from './store.js';
 import { $, toast } from './util.js';
 import { photo, watch } from './reveal.js';
+import { warm } from './warm.js';
 import { closeup, mins, nextStop, pick } from './map.js';
 import { stamp } from './pass.js';
 import { askFirst, MUTE } from './story.js';
@@ -48,6 +49,7 @@ function renderStart() {
 }
 
 export function renderWay() {
+  warm(stop());
   if (!S.cur && !step()) return renderStart();
   const s = stop(), n = S.cur, M = meetsOf(s), k = step(), m = M[k - 1], end = k > M.length || !M.length;
   const top = (b, r) => `<div class="top"><button id="wayBack">${b}</button><span>${r}</span></div>`;

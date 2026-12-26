@@ -3,6 +3,7 @@ import { CAP, STOPS } from '../../data/zine.js';
 import { S, save, stop } from './store.js';
 import { $, $$, toast } from './util.js';
 import { files, photo, watch } from './reveal.js';
+import { warm } from './warm.js';
 import { song, stopSong } from './song.js';
 import { flip, hand, peek, finishFlip, flipState } from './flip.js';
 export const MUTE = '這個瀏覽器唸不出來，先用看的';
@@ -68,7 +69,7 @@ function speak() {
 }
 
 export function open(stampDone) {
-  onStamp = stampDone; if (stop().id !== 'p6') earphones = false; stopReading(); finishFlip(); draw(); watch(box());
+  onStamp = stampDone; if (stop().id !== 'p6') earphones = false; stopReading(); finishFlip(); draw(); watch(box()); warm(stop(), Math.max(0, at() - 1));
   const nx = STOPS[S.cur];
   if (!touched && at() === 0) setTimeout(() => {
     if (touched || flipState.busy || at() || nx !== stop() || !$('#s-story').classList.contains('on')) return;

@@ -27,7 +27,7 @@ function reveal(b) {
       if (!b.isConnected || !$('.ph2', b).naturalWidth) return;
       const slow = b.matches('.slow,.then'), far = b.matches('.then') ? .5 : .91; // 今昔對照停在中間，兩邊都看得到
       setTimeout(() => { if (!b.isConnected || b.matches('.done')) return;
-        b._stop = tween(slow ? 1300 : 900, t => pos(b, 1 - far * io(t)), () => done(b)); }, slow ? 700 : 300);
+        b._stop = tween(slow ? 800 : 600, t => pos(b, 1 - far * io(t)), () => done(b)); }, slow ? 250 : 100);
     });
 }
 function toggle(b) {

@@ -14,6 +14,8 @@ import * as zine from './zine.js';
 import * as mine from './mine.js';
 import * as wall from './wall.js';
 import { renderSet, renderCredits } from './set.js';
+// 手寫字型最後才抓，不擋畫面
+document.head.append(Object.assign(document.createElement('link'), { rel: 'stylesheet', href: 'https://fonts.googleapis.com/css2?family=Iansui&display=swap' }));
 let fresh = null, homeReady = false;
 const DRAW = {
   home() { if (!homeReady) { homeReady = true; home.init(); } },
