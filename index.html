@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#fbf8f0">
+<meta name="robots" content="noindex,nofollow">
+<title>坪林誌（測試版）</title>
+<link rel="icon" href="img/zine/hand/turtle.webp">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Iansui&display=swap">
+<link rel="stylesheet" href="zine.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="rough" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".06" numOctaves="2" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.6" result="s"/><feTurbulence type="fractalNoise" baseFrequency=".5" numOctaves="2" seed="8"/><feColorMatrix values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 3.4 0 0 -.75" result="g"/><feComposite in="s" in2="g" operator="in"/></filter></svg>
+<div class="phone" id="phone">
+  <p class="beta">測試版：走法還沒到現場核對，請以現場為準</p>
+  <section class="screen home on" id="s-home">
+    <header class="hd"><span lang="en">Pinglin, Taiwan</span><h1>坪林誌</h1><p>這條街上，有一個人整晚沒睡。<br>找得到他嗎？左右滑，點點看。</p></header>
+    <div class="street" id="street"><div class="in" id="people"></div></div>
+    <div class="foot" id="say" aria-live="polite"></div>
+  </section>
+  <section class="screen" id="s-era"><div class="book" id="eraBook"></div></section>
+  <section class="screen" id="s-guide"><div class="gd" id="guide"></div></section>
+  <section class="screen map" id="s-map"><button class="cover" id="cover">‹ 封面</button><div class="mapScroll"><div id="mapArt"><p class="wait">正在打開地圖</p></div></div><div class="mc" id="mapCard"></div></section>
+  <section class="screen" id="s-way"><div class="way" id="way"></div></section>
+  <section class="screen" id="s-story"><div class="book" id="book"></div></section>
+  <section class="screen" id="s-next"><div class="next" id="next"></div></section>
+  <section class="screen" id="s-zine"><div class="book" id="zineBook" data-folds="4"></div></section>
+  <section class="screen" id="s-pass"><div class="pass" id="pass"></div></section>
+  <section class="screen mine" id="s-mine"><div class="top"><button id="mineBack">‹ 坪林誌</button><span>我的那一頁</span></div><div class="page" id="page"><img id="pageImg" alt=""><p id="pageEmpty">這一頁還空著。<br>放幾張今天拍的照片，<br>再寫一句話。</p></div><p class="note" id="mineNote"></p><div class="tools"><button class="btn l" id="addPic">放照片</button><button class="btn l" id="addWords">寫幾句話</button><button class="btn l" id="again">換一種排法</button><button class="btn" id="savePage">存成圖片</button></div><input type="file" id="files" accept="image/*" multiple hidden></section>
+  <section class="screen" id="s-set"><div class="scr set" id="set"></div></section>
+  <section class="screen" id="s-credits"><div class="scr set" id="credits"></div></section>
+  <nav class="tabs" id="tabs"><button data-tab="map">地圖</button><button data-tab="zine">坪林誌</button><button data-tab="pass">護照</button></nav>
+  <dialog id="ask" aria-labelledby="askT"><h2 id="askT">戴上耳機了嗎？</h2><p>這一站在廟裡，有人正在拜拜。請用耳機聽，不要放出聲音。</p><button class="btn" id="askYes">戴好了</button><button class="btn l" id="askNo">先用看的</button></dialog>
+  <dialog id="pics" aria-labelledby="picsT"><h2 id="picsT">這一頁的照片</h2><p>最多六張，點 × 拿掉。</p><div class="thumbs" id="thumbs"></div><button class="btn" id="picsOk">排好了</button></dialog>
+  <dialog id="words" aria-labelledby="wordsT"><form method="dialog" id="wordsForm"><h2 id="wordsT">今天想記住什麼？</h2><p>最多四句，一格一句。</p><input maxlength="24" aria-label="第一句"><input maxlength="24" aria-label="第二句"><input maxlength="24" aria-label="第三句"><input maxlength="24" aria-label="第四句"><button class="btn">幫我排版</button></form></dialog>
+  <dialog id="restart" aria-labelledby="restartT"><h2 id="restartT">要重新開始嗎？</h2><p id="restartSay"></p><button class="btn l" id="restartYes">清掉，重新開始</button><button class="btn" id="restartNo">先不要</button></dialog>
+  <div class="toast" id="toast" role="status"></div>
+</div>
+<script type="module" src="js/zine/main.js"></script>
+</body>
+</html>

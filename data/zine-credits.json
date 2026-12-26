@@ -1,0 +1,294 @@
+{
+ "stops": [
+  {
+   "no": 1,
+   "zh": "茶業博物館",
+   "photos": [
+    {
+     "k": "story/leaf",
+     "title": "Spring pouchong tea leaves on plate",
+     "artist": "Richard Corner",
+     "license": "CC BY-SA 3.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Spring_pouchong_tea_leaves_on_plate.jpg",
+     "drawn": true
+    },
+    {
+     "k": "story/TRAY",
+     "title": "White Tea Withering",
+     "artist": "KZZZ01",
+     "license": "CC BY-SA 4.0",
+     "page": "https://commons.wikimedia.org/wiki/File:White_Tea_Withering.jpg",
+     "drawn": true
+    },
+    {
+     "k": "story/fry",
+     "title": "製茶用炒菁機",
+     "artist": "丘崈",
+     "license": "CC0",
+     "page": "https://commons.wikimedia.org/wiki/File:%E8%A3%BD%E8%8C%B6%E7%94%A8%E7%82%92%E8%8F%81%E6%A9%9F.jpg",
+     "drawn": true
+    },
+    {
+     "k": "story/roll",
+     "title": "望月型揉捻機",
+     "artist": "丘崈",
+     "license": "CC0",
+     "page": "https://commons.wikimedia.org/wiki/File:%E6%9C%9B%E6%9C%88%E5%9E%8B%E6%8F%89%E6%8D%BB%E6%A9%9F.jpg",
+     "drawn": true
+    },
+    {
+     "k": "story/tea",
+     "title": "2022 Tea plantations at ZhangKongZi Pinglin District",
+     "artist": "Taiwankengo",
+     "license": "CC BY-SA 4.0",
+     "page": "https://commons.wikimedia.org/wiki/File:2022_Tea_plantations_at_ZhangKongZi_Pinglin_District.jpg",
+     "drawn": true
+    },
+    {
+     "k": "story/mus1",
+     "title": "Pinglin Tea Museum entrance 20121029",
+     "artist": "lienyuan lee",
+     "license": "CC BY 3.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Pinglin_Tea_Museum_entrance_20121029.jpg",
+     "drawn": false
+    }
+   ]
+  },
+  {
+   "no": 2,
+   "zh": "溪邊",
+   "photos": [
+    {
+     "k": "story/WATER",
+     "title": "Fetsui Reservoir 20140411 02",
+     "artist": "曾 成訓",
+     "license": "CC BY 2.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Fetsui_Reservoir_20140411_02.jpg",
+     "drawn": true
+    },
+    {
+     "k": "story/street4",
+     "title": "Pinglin Old Street 坪林老街 - panoramio (4)",
+     "artist": "lienyuan lee",
+     "license": "CC BY 3.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Pinglin_Old_Street_%E5%9D%AA%E6%9E%97%E8%80%81%E8%A1%97_-_panoramio_(4).jpg",
+     "drawn": true
+    },
+    {
+     "k": "story/fish",
+     "title": "臺灣光唇魚標本",
+     "artist": "丘崈",
+     "license": "CC0",
+     "page": "https://commons.wikimedia.org/wiki/File:%E8%87%BA%E7%81%A3%E5%85%89%E5%94%87%E9%AD%9A%E6%A8%99%E6%9C%AC.jpg",
+     "drawn": true
+    },
+    {
+     "k": "story/bridgeM5",
+     "title": "2025 Pinglinwei Bridge M5",
+     "artist": "Taiwankengo",
+     "license": "CC BY-SA 4.0",
+     "page": "https://commons.wikimedia.org/wiki/File:2025_Pinglinwei_Bridge_M5.jpg",
+     "drawn": false
+    }
+   ]
+  },
+  {
+   "no": 3,
+   "zh": "舊橋",
+   "photos": [
+    {
+     "k": "way/bridgeN",
+     "title": "整修後的坪林尾橋",
+     "artist": "丘崈",
+     "license": "CC0",
+     "page": "https://commons.wikimedia.org/wiki/File:%E6%95%B4%E4%BF%AE%E5%BE%8C%E7%9A%84%E5%9D%AA%E6%9E%97%E5%B0%BE%E6%A9%8B.jpg",
+     "drawn": true
+    },
+    {
+     "k": "story/bridgeM2",
+     "title": "2025 Pinglinwei Bridge M2",
+     "artist": "Taiwankengo",
+     "license": "CC BY-SA 4.0",
+     "page": "https://commons.wikimedia.org/wiki/File:2025_Pinglinwei_Bridge_M2.jpg",
+     "drawn": false
+    },
+    {
+     "k": "story/bridgeH",
+     "title": "新北市市定古蹟坪林尾橋",
+     "artist": "鄭君竹",
+     "license": "CC BY-SA 4.0",
+     "page": "https://commons.wikimedia.org/wiki/File:%E6%96%B0%E5%8C%97%E5%B8%82%E5%B8%82%E5%AE%9A%E5%8F%A4%E8%B9%9F%E5%9D%AA%E6%9E%97%E5%B0%BE%E6%A9%8B.jpg",
+     "drawn": true
+    },
+    {
+     "k": "story/bridgeM3",
+     "title": "2025 Pinglinwei Bridge M3",
+     "artist": "Taiwankengo",
+     "license": "CC BY-SA 4.0",
+     "page": "https://commons.wikimedia.org/wiki/File:2025_Pinglinwei_Bridge_M3.jpg",
+     "drawn": false
+    },
+    {
+     "k": "story/realSnake",
+     "title": "Trimeresurus stejnegeri 332327636",
+     "artist": "Yung-Lun Lin",
+     "license": "CC BY 4.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Trimeresurus_stejnegeri_332327636.jpg",
+     "drawn": false
+    },
+    {
+     "k": "story/bridgeOld",
+     "title": "新舊坪林橋 Old and New Pinglin Bridges - panoramio",
+     "artist": "lienyuan lee",
+     "license": "CC BY 3.0",
+     "page": "https://commons.wikimedia.org/wiki/File:%E6%96%B0%E8%88%8A%E5%9D%AA%E6%9E%97%E6%A9%8B_Old_and_New_Pinglin_Bridges_-_panoramio.jpg",
+     "drawn": true
+    },
+    {
+     "k": "story/bridgeM4",
+     "title": "2025 Pinglinwei Bridge M4",
+     "artist": "Taiwankengo",
+     "license": "CC BY-SA 4.0",
+     "page": "https://commons.wikimedia.org/wiki/File:2025_Pinglinwei_Bridge_M4.jpg",
+     "drawn": false
+    }
+   ]
+  },
+  {
+   "no": 4,
+   "zh": "老街",
+   "photos": [
+    {
+     "k": "story/street1",
+     "title": "Pinglin Old Street 坪林老街 - panoramio (1)",
+     "artist": "lienyuan lee",
+     "license": "CC BY 3.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Pinglin_Old_Street_%E5%9D%AA%E6%9E%97%E8%80%81%E8%A1%97_-_panoramio_(1).jpg",
+     "drawn": true
+    },
+    {
+     "k": "story/PLANT",
+     "title": "Chinese rain bell (60510)",
+     "artist": "Rhododendrites",
+     "license": "CC BY-SA 4.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Chinese_rain_bell_(60510).jpg",
+     "drawn": true
+    },
+    {
+     "k": "story/street0",
+     "title": "Pinglin Old Street 坪林老街 - panoramio",
+     "artist": "lienyuan lee",
+     "license": "CC BY 3.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Pinglin_Old_Street_%E5%9D%AA%E6%9E%97%E8%80%81%E8%A1%97_-_panoramio.jpg",
+     "drawn": true
+    },
+    {
+     "k": "story/street3",
+     "title": "Pinglin Old Street 坪林老街 - panoramio (3)",
+     "artist": "lienyuan lee",
+     "license": "CC BY 3.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Pinglin_Old_Street_%E5%9D%AA%E6%9E%97%E8%80%81%E8%A1%97_-_panoramio_(3).jpg",
+     "drawn": true
+    },
+    {
+     "k": "story/street1961",
+     "title": "茶鄉歷史變遷──坪林街景的演變（1961 年、2019 年）",
+     "artist": "國立台灣工藝研究發展中心 @ 國家文化記憶庫",
+     "license": "CC BY-NC 3.0 TW",
+     "page": "https://tcmb.culture.tw/zh-tw/detail?indexCode=Culture_Event&id=235702",
+     "drawn": false
+    },
+    {
+     "k": "story/street2",
+     "title": "Pinglin Old Street 坪林老街 - panoramio (2)",
+     "artist": "lienyuan lee",
+     "license": "CC BY 3.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Pinglin_Old_Street_%E5%9D%AA%E6%9E%97%E8%80%81%E8%A1%97_-_panoramio_(2).jpg",
+     "drawn": true
+    }
+   ]
+  },
+  {
+   "no": 5,
+   "zh": "廟前戲台",
+   "photos": []
+  },
+  {
+   "no": 6,
+   "zh": "保坪宮",
+   "photos": [
+    {
+     "k": "way/temple",
+     "title": "坪林保坪宮 20230520",
+     "artist": "S8321414",
+     "license": "CC BY-SA 4.0",
+     "page": "https://commons.wikimedia.org/wiki/File:%E5%9D%AA%E6%9E%97%E4%BF%9D%E5%9D%AA%E5%AE%AE_20230520.jpg",
+     "drawn": true
+    },
+    {
+     "k": "story/godStatue",
+     "title": "玄天上帝塑像",
+     "artist": "舟集 Toadboat",
+     "license": "CC BY-SA 4.0",
+     "page": "https://commons.wikimedia.org/wiki/File:%E7%8E%84%E5%A4%A9%E4%B8%8A%E5%B8%9D%E5%A1%91%E5%83%8F.jpg",
+     "drawn": true
+    },
+    {
+     "k": "story/realTurtle",
+     "title": "Cistoclemmys flavomarginata Stuffed specimen",
+     "artist": "Momotarou2012",
+     "license": "CC BY-SA 3.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Cistoclemmys_flavomarginata_Stuffed_specimen.jpg",
+     "drawn": false
+    }
+   ]
+  },
+  {
+   "no": 7,
+   "zh": "觀音台",
+   "photos": [
+    {
+     "k": "story/gy3",
+     "title": "坪林觀音台步道",
+     "artist": "Outlookxp",
+     "license": "CC BY 4.0",
+     "page": "https://commons.wikimedia.org/wiki/File:%E5%9D%AA%E6%9E%97%E8%A7%80%E9%9F%B3%E5%8F%B0%E6%AD%A5%E9%81%93.jpg",
+     "drawn": true
+    },
+    {
+     "k": "story/gy2",
+     "title": "坪林觀音台落成紀文",
+     "artist": "Outlookxp",
+     "license": "CC BY 4.0",
+     "page": "https://commons.wikimedia.org/wiki/File:%E5%9D%AA%E6%9E%97%E8%A7%80%E9%9F%B3%E5%8F%B0%E8%90%BD%E6%88%90%E7%B4%80%E6%96%87.jpg",
+     "drawn": true
+    },
+    {
+     "k": "story/gy5",
+     "title": "Guanying Platform 觀音台 - panoramio",
+     "artist": "lienyuan lee",
+     "license": "CC BY 3.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Guanying_Platform_%E8%A7%80%E9%9F%B3%E5%8F%B0_-_panoramio.jpg",
+     "drawn": true
+    },
+    {
+     "k": "story/gy4",
+     "title": "坪林觀音台望雪山隧道坪林端",
+     "artist": "Outlookxp",
+     "license": "CC BY 4.0",
+     "page": "https://commons.wikimedia.org/wiki/File:%E5%9D%AA%E6%9E%97%E8%A7%80%E9%9F%B3%E5%8F%B0%E6%9C%9B%E9%9B%AA%E5%B1%B1%E9%9A%A7%E9%81%93%E5%9D%AA%E6%9E%97%E7%AB%AF.jpg",
+     "drawn": true
+    },
+    {
+     "k": "story/gy1",
+     "title": "坪林觀音台觀音像與石獅像",
+     "artist": "Outlookxp",
+     "license": "CC BY 4.0",
+     "page": "https://commons.wikimedia.org/wiki/File:%E5%9D%AA%E6%9E%97%E8%A7%80%E9%9F%B3%E5%8F%B0%E8%A7%80%E9%9F%B3%E5%83%8F%E8%88%87%E7%9F%B3%E7%8D%85%E5%83%8F.jpg",
+     "drawn": true
+    }
+   ]
+  }
+ ],
+ "team": 26
+}

@@ -1,0 +1,78 @@
+// 一站的故事：一頁一頁翻，最後蓋章
+import { CAP, STOPS } from '../../data/zine.js';
+import { S, save, stop } from './store.js';
+import { $, $$ } from './util.js';
+import { files, photo, watch } from './reveal.js';
+import { flip, hand, peek, finishFlip, flipState } from './flip.js';
+const NAME = { turtle: '龜', snake: '蛇' };
+let onStamp = () => {}, reading = false, token = 0, touched = false;
+const box = () => $('#book');
+export function pages(s = stop()) {
+  const extra = s.guide[S.guide];
+  return [{ kind: 'title', text: s.title }, ...s.pages.map(p => ({ kind: p.ask ? 'ask' : 'text', ...p })), ...(extra ? [{ kind: 'guide', text: extra }] : []), { kind: 'act', text: s.act }];
+}
+const at = () => Math.min(S.at[S.cur] || 0, pages().length - 1);
+const move = n => { S.at[S.cur] = Math.max(0, Math.min(pages().length - 1, n)); save(); };
+
+export function draw() {
+  const s = stop(), P = pages(), i = at(), p = P[i], last = i === P.length - 1;
+  const art = f => `<div class="im"><img class="d" src="img/zine/hand/${f}.webp" alt=""></div>`;
+  const pic = p.kind === 'text' ? !p.img ? '' : `<div class="im">${photo('story', p.img, s.id + p.img, CAP[p.img])}<img class="tp" src="img/zine/hand/tape${i % 3}.webp" alt="">${CAP[p.img] ? `<span class="cap">${CAP[p.img]}</span>` : ''}</div>` : art(p.kind === 'guide' ? S.guide : 's' + s.no);
+  const words = {
+    title: () => `<div class="lb">${s.lede}</div><h2 class="q">${p.text}</h2>`,
+    text: () => `<p class="x ${p.img ? '' : 'solo'}">${p.text}</p>`,
+    ask: () => `<p class="q ${p.text.length > 60 ? 'long' : ''}">${p.text}</p>`,
+    guide: () => `<div class="lb">${NAME[S.guide]}多說一件</div><p class="x">${p.text}</p>`,
+    act: () => `<div class="lb">現在試試</div><p class="q">${p.text}</p>`,
+  }[p.kind]();
+  const next = p.kind === 'title' ? '開始' : p.kind === 'ask' ? '想知道' : last ? (S.done[s.id] ? '去下一站' : '蓋章') : '下一頁';
+  box().innerHTML = `<div class="pl"><div class="bar" aria-label="第 ${i + 1} 頁，共 ${P.length} 頁">${P.map((_, k) => `<i class="${k <= i ? 'on' : ''}"></i>`).join('')}</div><div class="top"><button id="toMap">‹ 地圖</button><span>${s.no}　${s.zh}</span><button id="au" aria-pressed="${reading}">${reading ? '停止' : '用聽的'}</button></div>${pic}<div class="words">${words}</div><div class="nav2"><button class="btn l" id="pv" ${i ? '' : 'disabled'}>上一頁</button><button class="btn" id="nx">${next}</button></div></div>`;
+  $('#toMap').onclick = () => { if (!flipState.swiped) { stopReading(); location.hash = 'map'; } };
+  $('#pv').onclick = () => turn(-1);
+  $('#nx').onclick = () => { if (flipState.swiped) return; if (last) { stopReading(); onStamp(); } else turn(1); };
+  $('#au').onclick = () => { if (flipState.swiped) return; if (reading) { stopReading(); draw(); watch(box()); } else askFirst(listen); };
+  box().style.setProperty('--pages', 3 + 5 * (1 - i / (P.length - 1)) + 'px');
+  const nk = P[i + 1]?.kind === 'text' && P[i + 1].img;
+  if (nk) for (const f of files(nk)) new Image().src = f;
+}
+const listen = () => { reading = true; hush(); draw(); watch(box()); speak(); };
+// 保坪宮是別人拜拜的地方：確認戴了耳機才唸。路上和故事共用，打開別站的故事才重新問
+let earphones = false;
+export function askFirst(ok) {
+  if (stop().id !== 'p6' || earphones) { ok(); return; }
+  const d = $('#ask'); $('#askYes').onclick = () => { earphones = true; d.close(); ok(); }; $('#askNo').onclick = () => d.close();
+  d.showModal();
+}
+function turn(dir) {
+  if (flipState.swiped) return;
+  finishFlip(); hush(); const n = at() + dir; if (n < 0 || n >= pages().length) return;
+  flip(box(), () => { move(n); draw(); }, dir); speak();
+}
+
+// 用聽的：手機唸出這一頁，唸完自動翻頁，遇到疑問就停下來等人
+const hush = () => { token++; try { speechSynthesis.cancel(); } catch {} };
+export const stopReading = () => { reading = false; hush(); };
+function speak() {
+  if (!reading) return;
+  if (!('speechSynthesis' in window)) { reading = false; draw(); return; }
+  const p = pages()[at()], me = ++token, u = new SpeechSynthesisUtterance(p.text);
+  u.lang = 'zh-TW'; u.rate = .85;
+  u.onend = () => { if (me === token && reading && p.kind !== 'ask' && at() < pages().length - 1) setTimeout(() => { if (me === token) turn(1); }, 500); };
+  speechSynthesis.speak(u);
+}
+
+export function open(stampDone) {
+  onStamp = stampDone; if (stop().id !== 'p6') earphones = false; stopReading(); finishFlip(); draw(); watch(box());
+  const nx = STOPS[S.cur];
+  if (!touched && at() === 0) setTimeout(() => {
+    if (touched || flipState.busy || at() || nx !== stop() || !$('#s-story').classList.contains('on')) return;
+    peek(box(), () => { move(1); draw(); }, () => { move(0); draw(); });
+  }, 1200);
+}
+export function init() {
+  box().addEventListener('pointerdown', () => { touched = true; });
+  hand(box(), dir => {
+    const n = at() + dir; if (n < 0 || n >= pages().length) return null;
+    return { draw() { hush(); move(n); draw(); }, undo() { move(n - dir); draw(); }, after: speak };
+  });
+}
