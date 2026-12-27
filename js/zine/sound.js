@@ -1,4 +1,4 @@
-// 紙聲和蓋章聲，全部用程式合成。打開保坪宮（第 6 站）時自動安靜
+// 紙聲和蓋章聲，全部用程式合成。打開保坪宮時自動安靜
 import { S, stop } from './store.js';
 let AC, rubG;
 const quiet = () => !S.sound || stop().id === 'p6';
@@ -16,6 +16,9 @@ const KINDS = {
   page: t => { noise(t, .42, 1700, 5200, .7, .16, .4); noise(t + .06, .3, 5200, 2600, 1.1, .07, .3); noise(t + .46, .11, 900, 420, .8, .15, .08); },
   land: t => { noise(t, .12, 900, 380, .8, .16, .08); noise(t, .16, 3600, 2200, 1, .05, .1); },
   lift: t => noise(t, .16, 2400, 5200, 1, .07, .4),
+  // 貓叫：兩段音高滑動
+  meow: t => { const o = AC.createOscillator(), f = AC.createBiquadFilter(), v = AC.createGain(); o.type = 'sawtooth'; f.type = 'bandpass'; f.Q.value = 2.2; o.frequency.setValueAtTime(520, t); o.frequency.exponentialRampToValueAtTime(820, t + .13); o.frequency.exponentialRampToValueAtTime(430, t + .46); f.frequency.setValueAtTime(900, t); f.frequency.exponentialRampToValueAtTime(1900, t + .15); f.frequency.exponentialRampToValueAtTime(800, t + .46); v.gain.setValueAtTime(.0001, t); v.gain.exponentialRampToValueAtTime(.09, t + .06); v.gain.exponentialRampToValueAtTime(.0001, t + .48); o.connect(f).connect(v).connect(AC.destination); o.start(t); o.stop(t + .5); },
+  pour: t => { noise(t, 1.7, 900, 1700, 1.4, .1, .15); },
   stamp: t => { noise(t, .1, 420, 140, .8, .7, .05); noise(t + .02, .05, 2600, 1400, 1, .12, .1); },
 };
 export function sfx(k) { if (quiet()) return; try { ac(); KINDS[k](AC.currentTime + .01); } catch {} }

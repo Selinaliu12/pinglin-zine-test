@@ -90,14 +90,14 @@ async function add(list) {
   if ($('#pics').open) thumbs();
   if (bad) toast(`有 ${bad} 張打不開，換 JPG 試試`); else if (list.length > room) toast(`最多 ${MAX} 張，先放前面的`);
 }
-async function keep() {
-  if (!file) return;
-  // 手機跳出分享選單，可以直接存到相簿；電腦或不支援的瀏覽器就下載
-  if (matchMedia('(pointer:coarse)').matches && navigator.canShare?.({ files: [file] })) {
-    try { await navigator.share({ files: [file] }); return; } catch (e) { if (e.name === 'AbortError') return; }
+// 手機跳出分享選單，可以直接存到相簿；電腦或不支援的瀏覽器就下載。占卜和龜蛇印也用這個
+export async function keepImage(f) {
+  if (matchMedia('(pointer:coarse)').matches && navigator.canShare?.({ files: [f] })) {
+    try { await navigator.share({ files: [f] }); return; } catch (e) { if (e.name === 'AbortError') return; }
   }
-  const a = document.createElement('a'); a.href = url; a.download = file.name; a.click(); toast('存好了，在下載項目裡');
+  const a = document.createElement('a'), u = URL.createObjectURL(f); a.href = u; a.download = f.name; a.click(); setTimeout(() => URL.revokeObjectURL(u), 9000); toast('存好了，在下載項目裡');
 }
+const keep = () => { if (file) keepImage(file); };
 
 export function open() { arrange(); }
 export function init() {

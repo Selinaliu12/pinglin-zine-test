@@ -10,7 +10,7 @@ const list = (s, from) => {
   const page = s.pages.map(p => (p.spot ? [`img/zine/spot/${p.spot}.webp`] : p.img ? files(p.img) : []));
   // 從正在看的那一頁往後抓，前面的排最後
   const story = [...page.slice(from), ...page.slice(0, from)].flat();
-  const small = [hand('s' + s.no), ...[0, 1, 2].map(n => hand('tape' + n)), ...(S.guide === 'none' ? [] : [hand(S.guide)])];
+  const small = [hand('s' + s.art), ...[0, 1, 2].map(n => hand('tape' + n)), ...(S.guide === 'none' ? [] : [hand(S.guide)])];
   return [...new Set(from ? [...small, ...story, ...way] : [...road, ...way, ...small, ...story])];
 };
 function pump() {

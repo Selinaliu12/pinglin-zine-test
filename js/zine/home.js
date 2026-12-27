@@ -3,6 +3,7 @@ import { START, STOPS } from '../../data/zine.js';
 import { S, count, stop } from './store.js';
 import { $, $$ } from './util.js';
 import { nextStop, pick } from './map.js';
+import { meet } from './kitty.js';
 // 每個人在街景圖上的位置（圖是 1500 × 815）
 // at 是腳底 [x, y]；hit 是點得到的範圍、box 是動作圖的範圍 [左, 上, 寬, 高]，都從腳底算起。box 要和 tools/make_people.py 一樣
 // sec 是一輪動作幾秒；go 是 [走幾格, 來回一趟幾秒]
@@ -26,11 +27,11 @@ const going = () => count() > 0 || Object.values(S.at).some(n => n > 0) || Objec
 function foot() {
   $$('.talk').forEach(b => b.classList.remove('talk')); $('#words').hidden = true; $('.home .hd').classList.remove('hush'); $('#say').style.minHeight = '';
   if (!going()) {
-    $('#say').innerHTML = '<p>跟著地圖走 7 站，每站聽一個故事、蓋一個章。</p><button class="btn">先看 2 分鐘的背景</button>';
+    $('#say').innerHTML = '<p>跟著地圖走 6 站，每站聽一個故事、蓋一個章。</p><button class="btn">先看 2 分鐘的背景</button>';
     $('#say .btn').onclick = toEra; return;
   }
-  const all = nextStop() < 0, i = S.done[stop().id] ? nextStop() : S.cur, s = STOPS[i];
-  $('#say').innerHTML = `<p>${all ? '七站都走完了。走過的故事，都收在坪林誌裡。' : `上次走到第 ${s.no} 站，${s.zh}。`}</p><div class="two"><button class="btn l" id="reEra">2 分鐘看背景</button><button class="btn" id="goNow">${all ? '翻開坪林誌' : '接著走'}</button></div>`;
+  const all = nextStop() < 0 && (S.done[stop().id] || !stop().extra), i = S.done[stop().id] ? nextStop() : S.cur, s = STOPS[i];
+  $('#say').innerHTML = `<p>${all ? '六站都走完了。走過的故事，都收在坪林誌裡。' : s.extra ? `上次走到加碼站，${s.zh}。` : `上次走到第 ${s.no} 站，${s.zh}。`}</p><div class="two"><button class="btn l" id="reEra">2 分鐘看背景</button><button class="btn" id="goNow">${all ? '翻開坪林誌' : '接著走'}</button></div>`;
   $('#reEra').onclick = toEra;
   $('#goNow').onclick = () => { if (all) { location.hash = 'zine'; return; } pick(i); location.hash = S.at[i] > 0 ? 'story' : 'way'; };
 }
@@ -48,10 +49,11 @@ function say(id) {
   v.classList.toggle('low', low);
   v.style.left = x - p.left + 'px'; v.style.top = (low ? w.bottom + 14 : up) - p.top + 'px';
   v.style.setProperty('--tail', Math.max(14, Math.min(mid - x - 8, v.offsetWidth - 34)) + 'px');
+  if (id === 'cat') setTimeout(() => meet('roof'), 700);
   if (!found) return;
   const old = going();
   $('#say').style.minHeight = $('#say').offsetHeight + 'px'; // 街景才不會忽然變大
-  $('#say').innerHTML = '<p>找到了，就是他。</p><button class="btn">聽他的那一晚</button>';
+  $('#say').innerHTML = '<p>找到了，就是他。為什麼不能睡，走到茶業博物館就知道。</p><button class="btn">先看 2 分鐘的背景</button>';
   $('#say .btn').onclick = () => { foot(); if (!old) pick(0); toEra(); };
 }
 

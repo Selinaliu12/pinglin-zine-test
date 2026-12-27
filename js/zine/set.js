@@ -9,16 +9,16 @@ const head = (id, back, t) => `<div class="top"><button id="${id}">‹ ${back}</
 export function renderSet() {
   const who = { turtle: '龜', snake: '蛇', none: '自己走' }[S.guide];
   $('#set').innerHTML = `${head('setBack', '護照', '設定')}
-<section class="row"><div><h3>嚮導</h3><p>${who}</p></div><button class="lk" id="swap">換嚮導</button></section>
+<section class="row"><div><h3>嚮導</h3><p>${who}</p></div><button class="lk" id="swap">看嚮導介紹</button></section>
 <section class="row"><div><h3>聲音</h3><p>翻頁和蓋章的聲音。到保坪宮會自動安靜。</p></div><button class="sw" id="snd" role="switch" aria-checked="${S.sound}" aria-label="翻頁和蓋章的聲音">${S.sound ? '開' : '關'}</button></section>
-<section class="row"><div><h3>重新開始</h3><p>清掉這台手機上的章和好物清單，從第一站再走一次。</p></div><button class="lk" id="again0">重新開始</button></section>
+<section class="row"><div><h3>重新開始</h3><p>清掉這台手機上的章、好物清單和貓貓冊，從第一站再走一次。</p></div><button class="lk" id="again0">重新開始</button></section>
 <section class="row"><div><h3>照片與地圖來源</h3><p>誰拍的、用什麼授權。</p></div><button class="lk" id="toCred">看來源</button></section>`;
   $('#setBack').onclick = () => { location.hash = 'pass'; };
   $('#swap').onclick = () => { location.hash = 'guide'; };
   $('#toCred').onclick = () => { location.hash = 'credits'; };
   $('#snd').onclick = e => { S.sound = !S.sound; save(); e.target.setAttribute('aria-checked', S.sound); e.target.textContent = S.sound ? '開' : '關'; sfx('page'); };
   $('#again0').onclick = () => {
-    $('#restartSay').textContent = `這台手機上的 ${count()} 個章和好物清單會清掉，找不回來。`;
+    $('#restartSay').textContent = `這台手機上的 ${count()} 個章、好物清單和貓貓冊會清掉，找不回來。`;
     $('#restart').showModal();
   };
   $('#restartNo').onclick = () => $('#restart').close();
