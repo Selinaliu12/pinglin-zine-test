@@ -42,9 +42,16 @@ const how = t => (t.length > 1 ? `<ol class="go how">${t.map(x => `<li>${x}</li>
 const leg = n => `<details class="leg"><summary>看這段路的地圖</summary><div class="close">${closeup(n)}</div></details>`;
 const visit = v => (v ? `<div class="visit"><h3>${v.ask}</h3>${v.text.map(t => `<p>${t}</p>`).join('')}<p class="d">${v.src}</p>${v.links.map(([t, u]) => `<a class="gm" href="${u}" target="_blank" rel="noopener">${t}</a>`).join('')}</div>` : '');
 
-// 下車後：先認識坪林、帶上一個問題，再走到第 1 站
+// 下車後：先認識坪林、帶上一個問題，再走到第 1 站。排成雜誌開頭的樣子
+const ticket = b => `<details class="leg bus" name="bus"><summary><b class="${b.k}">${b.name}</b><span>${b.stop}下車<small>走 ${b.m} 公尺到博物館，約 ${mins(b.m)} 分鐘（推估）</small></span></summary><div class="close">${closeup(0, BUS[b.k], b.stop)}</div><ol class="go">${b.go.map(t => `<li>${t}</li>`).join('')}</ol></details>`;
 function renderStart() {
-  $('#way').innerHTML = `<div class="top"><button id="wayBack">‹ 地圖</button><span>下車後</span></div><div class="wayIn" tabindex="-1"><h2>先認識坪林</h2>${START.say.map(t => `<p class="x">${t}</p>`).join('')}<p class="bigq">${START.q.replace('，', '，<br>')}</p><p class="x">${START.tail}</p><h3>你搭哪一班車來？</h3>${START.bus.map((b, i) => `<details class="leg bus" name="bus" ${i ? '' : 'open'}><summary>${b.name}，在${b.stop}下車</summary><p class="d">走到博物館約 ${b.m} 公尺，${mins(b.m)} 分鐘（推估）</p><div class="close">${closeup(0, BUS[b.k], b.stop)}</div><ol class="go">${b.go.map(t => `<li>${t}</li>`).join('')}</ol></details>`).join('')}<p class="d">${START.src}走法是看地圖寫的，和現場不一樣時，以現場的路為準。</p></div><button class="btn" id="toOne">去第 1 站：${STOPS[0].zh}</button>`;
+  const { img, say, q, tail, bus, src } = START;
+  $('#way').innerHTML = `<div class="top"><button id="wayBack">‹ 地圖</button><span>下車後</span></div><div class="wayIn open1" tabindex="-1">
+<figure class="hero"><img src="img/zine/story/${img.k}.webp" alt="${img.alt}"><h2>坪林</h2></figure>
+<p class="by">${img.cap}<a href="${img.page}" target="_blank" rel="noopener">${img.by}</a></p>
+${say.map(s => `<section class="fact"><img src="img/zine/spot/${s.spot}.webp" alt=""><div><h3>${s.head}</h3><p>${s.text}</p></div></section>`).join('')}
+<section class="ask"><img src="img/zine/story/askBridge.webp" alt="北勢溪上的橋，溪水從橋下流過"><p class="bigq">${q.replace('一直', '<br>一直').replace('，', '，<br>')}</p><p>${tail}</p></section>
+<h3>你搭哪一班車來？</h3><p class="d">點你搭的車，看下車後怎麼走。</p>${bus.map(ticket).join('')}<p class="d src">${src}走法是看地圖寫的，和現場不一樣時，以現場的路為準。</p></div><button class="btn" id="toOne">去第 1 站：${STOPS[0].zh}</button>`;
   $('#wayBack').onclick = () => { location.hash = 'map'; };
   $('#toOne').onclick = () => to(1);
 }

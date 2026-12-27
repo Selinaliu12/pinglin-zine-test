@@ -1,6 +1,20 @@
 {
  "stops": [
   {
+   "no": "",
+   "zh": "下車後",
+   "photos": [
+    {
+     "k": "story/pinglin",
+     "title": "Guanying Platform 觀音台 - panoramio",
+     "artist": "lienyuan lee",
+     "license": "CC BY 3.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Guanying_Platform_%E8%A7%80%E9%9F%B3%E5%8F%B0_-_panoramio.jpg",
+     "drawn": false
+    }
+   ]
+  },
+  {
    "no": 1,
    "zh": "茶業博物館",
    "photos": [

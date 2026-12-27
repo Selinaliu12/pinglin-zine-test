@@ -23,9 +23,9 @@ h1,h2,h3{font-family:var(--hand);font-weight:400;line-height:1.35;margin:0;text-
 @media(min-width:560px){.home .hd h1{font-size:66px}}
 .street{flex:1;min-height:0;position:relative;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;cursor:grab;background:#dfe9ea}
 .street::-webkit-scrollbar{display:none}
-.street .in{position:absolute;left:0;bottom:0;height:106%;aspect-ratio:1500/815;background:url(img/zine/hand/street.webp) 0 0/100% 100%}
+.street .in{position:absolute;left:0;bottom:0;height:106%;aspect-ratio:1500/815;background:url(img/zine/home/bg.webp) 0 0/100% 100%}
 .street .in button{position:absolute;border:0;background:none;padding:0}
-.foot{position:relative;z-index:2;padding:12px 16px calc(14px + env(safe-area-inset-bottom));background:var(--paper) var(--h);min-height:178px;display:flex;flex-direction:column;justify-content:flex-end;gap:4px}
+.foot{position:relative;z-index:2;padding:12px 16px calc(14px + env(safe-area-inset-bottom));background:var(--paper) var(--h);}
 .foot b{font:22px/1.4 var(--hand)}
 .foot p{margin:0 0 6px;font-size:16px;line-height:1.6}
 
@@ -359,6 +359,49 @@ dialog input{margin-bottom:8px}
 .shops{list-style:none;margin:4px 0 12px;padding:0}.shops li{padding:8px 0 2px;border-top:1px solid var(--line)}.shops b{display:block}.shops a{display:inline-block;padding:8px 16px 8px 0}.shops small{display:block;font-size:14px;line-height:1.5}
 .care{border-left:3px solid var(--brick);padding-left:10px;font-size:15px}
 @media(max-width:350px){.tabs button{font-size:17px}}
+
+/* 首頁：會動的街，和下面五個小入口 */
+.street i{position:absolute;pointer-events:none;background-size:800% 100%;animation:pose var(--s) steps(8,jump-none) infinite}
+@keyframes pose{to{background-position:100% 0}}
+.street .go{animation:stroll var(--g) linear infinite}
+@keyframes stroll{47%{transform:translateX(var(--d))}50%{transform:translateX(var(--d)) scaleX(-1)}97%{transform:scaleX(-1)}}
+.street .talk,.street .talk i{animation-play-state:paused}
+.cl{position:absolute;left:8.67%;top:19.02%;width:80%;height:auto;animation:drift 50s ease-in-out infinite alternate;pointer-events:none}
+@keyframes drift{from{transform:translateX(-4%)}to{transform:translateX(5%)}}
+.doors{display:flex;margin:8px -6px -6px;border-top:1px solid var(--line)}
+.doors button{flex:1;border:0;background:none;padding:8px 0 4px;min-height:54px;font:15px/1.2 var(--hand);color:var(--mut)}
+.doors svg{display:block;width:24px;height:24px;margin:0 auto 2px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.tabs button{font-size:17px}@media(max-width:350px){.tabs button{font-size:15px}}
+.two{display:flex;gap:8px}.two .btn{flex:1;padding:6px 8px;font-size:clamp(18px,5.4vw,20px)}
+
+/* 先認識坪林：雜誌開頭 */
+.hero{position:relative;margin:0 -18px;height:min(54dvh,420px);overflow:hidden;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 375 400' preserveAspectRatio='none'%3E%3Cpath d='M0 0H375V385C332 394 293 399 250 391S165 380 122 390S40 384 0 391Z'/%3E%3C/svg%3E") 0 0/100% 100%;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 375 400' preserveAspectRatio='none'%3E%3Cpath d='M0 0H375V385C332 394 293 399 250 391S165 380 122 390S40 384 0 391Z'/%3E%3C/svg%3E") 0 0/100% 100%}
+.hero>img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 62%}
+.hero::after{content:"";position:absolute;inset:0 0 0 45%;background:linear-gradient(90deg,#10231a00,#10231a80);pointer-events:none}
+.hero h2{position:absolute;z-index:1;right:18px;top:97px;writing-mode:vertical-rl;color:#fff;font-size:clamp(72px,23vw,92px);line-height:1;letter-spacing:.04em;text-shadow:0 2px 14px #0b1a12a6}
+.way .by{margin:2px 0 6px;font-size:13px;line-height:1.5;color:var(--mut)}.by a{color:inherit;display:inline-block;text-underline-offset:3px}
+.fact{display:flex;gap:14px;align-items:center;margin:18px 0}.fact:nth-of-type(even){flex-direction:row-reverse}
+.fact img{flex:none;width:40%;height:auto}.fact>div{flex:1}
+.way .fact h3{margin:0 0 4px;font-size:24px;color:var(--brick)}.fact p{margin:0;font-size:16.5px;line-height:1.7}
+.ask{position:relative;margin:26px -18px 0;aspect-ratio:3/4;overflow:hidden;color:#fff;display:flex;flex-direction:column;justify-content:space-between;padding:26px 20px 22px}
+.ask img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ask::before{content:"";position:absolute;z-index:1;inset:0;background:linear-gradient(#0d2447b3,#0d244700 45%,#0b1a2200 58%,#0b1a22d9)}
+.ask p{position:relative;z-index:1;margin:0;font-size:17px;line-height:1.7;text-wrap:balance;text-shadow:0 1px 6px #0b1a2299}
+.ask .bigq{color:#fff;margin:0;font-size:clamp(28px,9vw,35px);line-height:1.4;text-shadow:0 2px 12px #0b1a2280}
+.open1 .bus{border:1.5px solid var(--ink);border-radius:5px 9px 4px 8px;margin:0 0 12px;padding:0;overflow:hidden}
+.open1 .bus summary{display:flex;align-items:center;gap:12px;padding:0 12px 0 0;min-height:72px;list-style:none;font-weight:400;font-size:18px;line-height:1.4;color:var(--ink);text-decoration:none}
+.open1 .bus summary::-webkit-details-marker{display:none}
+.bus summary b{flex:none;align-self:stretch;width:88px;display:grid;place-items:center;font:26px/1 var(--hand);color:#fff;background:var(--brick);border-right:2px dashed var(--paper)}.bus summary b.b{background:#3f7a4e}
+.bus summary span{flex:1;padding:8px 0}.bus summary small{display:block;font-size:14px;color:var(--mut)}
+.open1 .bus summary::after{content:"";flex:none;width:9px;height:9px;margin:0 4px 4px;border:solid var(--ink);border-width:0 2px 2px 0;transform:rotate(45deg)}
+.open1 .bus[open] summary::after{transform:rotate(225deg);margin:6px 4px 0}
+.open1 .bus .close{border-width:1.5px 0;border-radius:0}.open1 .bus .go{margin:8px 12px 10px}
+.open1 h3{margin-bottom:4px}.open1 .src{margin:4px 0 6px;font-size:14px}
+
+/* 首頁：人物說的話 */
+#words{position:absolute;z-index:3;width:max-content;max-width:min(250px,74vw);margin:0!important;padding:8px 14px 10px;pointer-events:none}
+#words[hidden]{display:none}.hd.hush p{visibility:hidden}#words b{font:20px/1.4 var(--hand)}#words p{margin:0;font-size:16px;line-height:1.55}
+#words:not(.low)::before{top:auto;bottom:-10px;border-width:0 2px 2px 0}
 
 /* 測試版標示 */
 .beta{position:absolute;z-index:20;inset:0 0 auto;height:30px;margin:0;background:var(--brick);color:#fff;font:600 13px/30px var(--sans);text-align:center;white-space:nowrap}
