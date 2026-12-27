@@ -375,7 +375,7 @@ dialog input{margin-bottom:8px}
 .two{display:flex;gap:8px}.two .btn{flex:1;padding:6px 8px;font-size:clamp(18px,5.4vw,20px)}
 
 /* 先認識坪林：雜誌開頭 */
-.hero{position:relative;margin:0 -18px;height:min(54dvh,420px);overflow:hidden;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 375 400' preserveAspectRatio='none'%3E%3Cpath d='M0 0H375V385C332 394 293 399 250 391S165 380 122 390S40 384 0 391Z'/%3E%3C/svg%3E") 0 0/100% 100%;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 375 400' preserveAspectRatio='none'%3E%3Cpath d='M0 0H375V385C332 394 293 399 250 391S165 380 122 390S40 384 0 391Z'/%3E%3C/svg%3E") 0 0/100% 100%}
+.hero{position:relative;background:#3d5a3f;margin:0 -18px;height:min(54dvh,420px);overflow:hidden;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 375 400' preserveAspectRatio='none'%3E%3Cpath d='M0 0H375V385C332 394 293 399 250 391S165 380 122 390S40 384 0 391Z'/%3E%3C/svg%3E") 0 0/100% 100%;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 375 400' preserveAspectRatio='none'%3E%3Cpath d='M0 0H375V385C332 394 293 399 250 391S165 380 122 390S40 384 0 391Z'/%3E%3C/svg%3E") 0 0/100% 100%}
 .hero>img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 62%}
 .hero::after{content:"";position:absolute;inset:0 0 0 45%;background:linear-gradient(90deg,#10231a00,#10231a80);pointer-events:none}
 .hero h2{position:absolute;z-index:1;right:18px;top:97px;writing-mode:vertical-rl;color:#fff;font-size:clamp(72px,23vw,92px);line-height:1;letter-spacing:.04em;text-shadow:0 2px 14px #0b1a12a6}
@@ -383,7 +383,7 @@ dialog input{margin-bottom:8px}
 .fact{display:flex;gap:14px;align-items:center;margin:18px 0}.fact:nth-of-type(even){flex-direction:row-reverse}
 .fact img{flex:none;width:40%;height:auto}.fact>div{flex:1}
 .way .fact h3{margin:0 0 4px;font-size:24px;color:var(--brick)}.fact p{margin:0;font-size:16.5px;line-height:1.7}
-.ask{position:relative;margin:26px -18px 0;aspect-ratio:3/4;overflow:hidden;color:#fff;display:flex;flex-direction:column;justify-content:space-between;padding:26px 20px 22px}
+.ask{position:relative;background:#2c4a6b;margin:26px -18px 0;aspect-ratio:3/4;overflow:hidden;color:#fff;display:flex;flex-direction:column;justify-content:space-between;padding:26px 20px 22px}
 .ask img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .ask::before{content:"";position:absolute;z-index:1;inset:0;background:linear-gradient(#0d2447b3,#0d244700 45%,#0b1a2200 58%,#0b1a22d9)}
 .ask p{position:relative;z-index:1;margin:0;font-size:17px;line-height:1.7;text-wrap:balance;text-shadow:0 1px 6px #0b1a2299}

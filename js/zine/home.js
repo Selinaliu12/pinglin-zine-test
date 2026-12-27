@@ -1,5 +1,5 @@
 // 首頁：每次打開都從這裡開始。左右滑一整條街，點人物聽一句話，找到整晚沒睡的人
-import { STOPS } from '../../data/zine.js';
+import { START, STOPS } from '../../data/zine.js';
 import { S, count, stop } from './store.js';
 import { $, $$ } from './util.js';
 import { nextStop, pick } from './map.js';
@@ -65,6 +65,14 @@ st.addEventListener('pointerdown', e => { moved = 0; if (e.pointerType === 'mous
 addEventListener('pointermove', e => { if (!drag) return; moved = Math.max(moved, Math.abs(e.clientX - drag[0])); st.scrollLeft = drag[1] - (e.clientX - drag[0]); });
 addEventListener('pointerup', () => { drag = null; });
 $$('[data-who]').forEach(b => { b.onclick = () => { if (moved <= 6) say(b.dataset.who); }; });
+
+// 還沒出發的人，下一頁就是「坪林」：首頁自己的圖都到了，再先抓那一頁的圖。手機開了「省流量」就不先抓
+let held = [];
+function ahead() {
+  if (S.cur || navigator.connection?.saveData) return;
+  held = [`story/${START.img.k}`, ...START.say.map(s => 'spot/' + s.spot), 'story/askBridge'].map(f => { const i = new Image(); i.fetchPriority = 'low'; i.src = `img/zine/${f}.webp`; return i; });
+}
+if (document.readyState === 'complete') ahead(); else addEventListener('load', ahead, { once: true });
 
 export const open = foot;
 export function init() { foot(); st.scrollLeft = $('#people').offsetWidth * .19; }
