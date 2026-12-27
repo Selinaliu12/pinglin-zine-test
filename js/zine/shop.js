@@ -4,12 +4,12 @@ import { STOPS } from '../../data/zine.js';
 import { S } from './store.js';
 import { inShop, realPhoto } from './kitty.js';
 export const shopOf = id => SHOPS.find(x => x.id === id);
-export const isExtra = id => id === ZOU.id || !!shopOf(id); // 坪林誌裡，不是六站的那幾篇
+export const isExtra = id => id === ZOU.id || !!shopOf(id); // 坪林誌裡，不是七站的那幾篇
 export const EXTRA = [...SHOPS.map(x => x.id), ZOU.id];
 export const art = x => `img/zine/shop/${x.img}.${x.img === 'soap' ? 'svg' : 'webp'}`;
 const link = ([t, u]) => (u ? `<a href="${u}" target="_blank" rel="noopener">${t}</a>` : t);
 // 走到附近時跳出來的小卡
-export const shopCard = x => `<a class="near" href="#zine-${x.id}"><img src="${art(x)}" alt=""><span><small>${x.kind}</small><b>${x.name}</b><em>${x.title}</em></span></a>`;
+export const shopCard = x => `<a class="near" href="#zine-${x.id}"><img src="${art(x)}" alt=""><span><small>${x.kind}</small><b>${x.name}</b><em>${x.brief}</em></span></a>`;
 export const zouCard = stop => ZOU.issues.filter(i => i.stop === stop).map(i => `<a class="near zou" href="#zine-${ZOU.id}"><img src="img/zine/shop/zoushui.svg" alt=""><span><small>地方誌</small><b>《走水》第${i.no}期</b><em>坪林的年輕人，也寫過這裡</em></span></a>`).join('');
 export const playCard = (hash, name, say, img) => `<a class="near play1" href="#${hash}"><img src="${img}" alt=""><span><small>好玩的</small><b>${name}</b><em>${say}</em></span></a>`;
 

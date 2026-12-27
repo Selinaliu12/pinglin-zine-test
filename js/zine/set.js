@@ -7,7 +7,7 @@ const esc = t => String(t).replace(/[&<>"]/g, c => `&#${c.charCodeAt(0)};`);
 const head = (id, back, t) => `<div class="top"><button id="${id}">‹ ${back}</button><span>${t}</span></div>`;
 
 export function renderSet() {
-  const who = { turtle: '龜', snake: '蛇', none: '自己走' }[S.guide];
+  const who = { turtle: '龜', snake: '蛇', none: '還沒選' }[S.guide];
   $('#set').innerHTML = `${head('setBack', '護照', '設定')}
 <section class="row"><div><h3>嚮導</h3><p>${who}</p></div><button class="lk" id="swap">看嚮導介紹</button></section>
 <section class="row"><div><h3>聲音</h3><p>翻頁和蓋章的聲音。到保坪宮會自動安靜。</p></div><button class="sw" id="snd" role="switch" aria-checked="${S.sound}" aria-label="翻頁和蓋章的聲音">${S.sound ? '開' : '關'}</button></section>

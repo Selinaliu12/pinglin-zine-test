@@ -100,6 +100,14 @@
      "license": "CC BY-SA 3.0",
      "page": "https://commons.wikimedia.org/wiki/File:Cistoclemmys_flavomarginata_Stuffed_specimen.jpg",
      "drawn": false
+    },
+    {
+     "k": "road/lion",
+     "title": "Seattle - Chinese New Year 2011 - 25",
+     "artist": "Joe Mabel",
+     "license": "CC BY-SA 3.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Seattle_-_Chinese_New_Year_2011_-_25.jpg",
+     "drawn": false
     }
    ]
   },
@@ -146,6 +154,14 @@
      "license": "CC BY 4.0",
      "page": "https://commons.wikimedia.org/wiki/File:%E5%9D%AA%E6%9E%97%E8%A7%80%E9%9F%B3%E5%8F%B0%E8%A7%80%E9%9F%B3%E5%83%8F%E8%88%87%E7%9F%B3%E7%8D%85%E5%83%8F.jpg",
      "drawn": true
+    },
+    {
+     "k": "story/dashi",
+     "title": "頭份義民廟 大士爺 靈山山神 土地伯公 20230904",
+     "artist": "Sean Chiu",
+     "license": "CC BY-SA 4.0",
+     "page": "https://commons.wikimedia.org/wiki/File:頭份義民廟_大士爺_靈山山神_土地伯公_20230904.jpg",
+     "drawn": false
     }
    ]
   },
@@ -194,12 +210,20 @@
      "drawn": true
     },
     {
-     "k": "story/tea",
-     "title": "2022 Tea plantations at ZhangKongZi Pinglin District",
-     "artist": "Taiwankengo",
+     "k": "story/pickers",
+     "title": "鹿野茶園",
+     "artist": "LeonardKong（Flickr）",
+     "license": "CC BY 2.0",
+     "page": "https://www.flickr.com/photos/30216515@N05/9486691932",
+     "drawn": false
+    },
+    {
+     "k": "road/egrets",
+     "title": "Nesting Colony of Ardeidae",
+     "artist": "Alpsdake",
      "license": "CC BY-SA 4.0",
-     "page": "https://commons.wikimedia.org/wiki/File:2022_Tea_plantations_at_ZhangKongZi_Pinglin_District.jpg",
-     "drawn": true
+     "page": "https://commons.wikimedia.org/wiki/File:Nesting_Colony_of_Ardeidae.jpg",
+     "drawn": false
     }
    ]
   },
@@ -232,6 +256,14 @@
      "drawn": true
     },
     {
+     "k": "story/carp",
+     "title": "Kois im Kurpark in Bad Saulgau",
+     "artist": "BraunGregor",
+     "license": "CC BY 4.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Kois_im_Kurpark_in_Bad_Saulgau.jpg",
+     "drawn": false
+    },
+    {
      "k": "story/bridgeM5",
      "title": "2025 Pinglinwei Bridge M5",
      "artist": "Taiwankengo",
@@ -242,7 +274,7 @@
    ]
   },
   {
-   "no": "加碼",
+   "no": 7,
    "zh": "舊橋",
    "photos": [
     {

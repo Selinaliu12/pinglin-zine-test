@@ -472,6 +472,7 @@ dialog input{margin-bottom:8px}
 .tabs button{padding:0;white-space:nowrap}@media(max-width:370px){.tabs button{font-size:16px}}
 .toast{top:calc(64px + env(safe-area-inset-top))}
 .tea .x,.near em,.shopsT em{text-wrap:pretty}
+.im.gp .me{position:absolute;right:4%;bottom:-20px;height:84px;width:auto;z-index:3}.im.gp .cap{right:auto}
 
 /* 測試版標示 */
 .beta{position:absolute;z-index:20;inset:0 0 auto;height:30px;margin:0;background:var(--brick);color:#fff;font:600 13px/30px var(--sans);text-align:center;white-space:nowrap}

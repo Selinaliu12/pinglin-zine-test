@@ -27,11 +27,11 @@ const going = () => count() > 0 || Object.values(S.at).some(n => n > 0) || Objec
 function foot() {
   $$('.talk').forEach(b => b.classList.remove('talk')); $('#words').hidden = true; $('.home .hd').classList.remove('hush'); $('#say').style.minHeight = '';
   if (!going()) {
-    $('#say').innerHTML = '<p>跟著地圖走 6 站，每站聽一個故事、蓋一個章。</p><button class="btn">先看 2 分鐘的背景</button>';
+    $('#say').innerHTML = '<p>跟著地圖走 7 站，每站聽一個故事、蓋一個章。</p><button class="btn">先看 2 分鐘的背景</button>';
     $('#say .btn').onclick = toEra; return;
   }
-  const all = nextStop() < 0 && (S.done[stop().id] || !stop().extra), i = S.done[stop().id] ? nextStop() : S.cur, s = STOPS[i];
-  $('#say').innerHTML = `<p>${all ? '六站都走完了。走過的故事，都收在坪林誌裡。' : s.extra ? `上次走到加碼站，${s.zh}。` : `上次走到第 ${s.no} 站，${s.zh}。`}</p><div class="two"><button class="btn l" id="reEra">2 分鐘看背景</button><button class="btn" id="goNow">${all ? '翻開坪林誌' : '接著走'}</button></div>`;
+  const all = nextStop() < 0, i = S.done[stop().id] ? nextStop() : S.cur, s = STOPS[i];
+  $('#say').innerHTML = `<p>${all ? '七站都走完了。走過的故事，都收在坪林誌裡。' : `上次走到第 ${s.no} 站，${s.zh}。`}</p><div class="two"><button class="btn l" id="reEra">2 分鐘看背景</button><button class="btn" id="goNow">${all ? '翻開坪林誌' : '接著走'}</button></div>`;
   $('#reEra').onclick = toEra;
   $('#goNow').onclick = () => { if (all) { location.hash = 'zine'; return; } pick(i); location.hash = S.at[i] > 0 ? 'story' : 'way'; };
 }

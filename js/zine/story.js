@@ -13,7 +13,7 @@ let onStamp = () => {}, reading = false, token = 0, touched = false;
 const box = () => $('#book');
 export function pages(s = stop()) {
   const extra = s.guide[S.guide];
-  return [{ kind: 'title', text: s.title, intro: s.intro, when: s.when }, ...s.pages.map(p => ({ kind: p.ask ? 'ask' : 'text', ...p })), ...(extra ? [{ kind: 'guide', text: extra }] : []), { kind: 'act', text: s.act, out: s.actOut }];
+  return [{ kind: 'title', text: s.title, intro: s.intro, when: s.when }, ...s.pages.map(p => ({ kind: p.ask ? 'ask' : 'text', ...p })), ...(extra ? [{ kind: 'guide', text: extra, img: s.guideImg?.[S.guide] }] : []), { kind: 'act', text: s.act, out: s.actOut }];
 }
 const at = () => Math.min(S.at[S.cur] || 0, pages().length - 1);
 const move = n => { S.at[S.cur] = Math.max(0, Math.min(pages().length - 1, n)); save(); };
@@ -21,7 +21,7 @@ const move = n => { S.at[S.cur] = Math.max(0, Math.min(pages().length - 1, n)); 
 export function draw() {
   const s = stop(), P = pages(), i = at(), p = P[i], last = i === P.length - 1;
   const art = f => `<div class="im ${p.kind === 'guide' ? 'gu' : ''}"><img class="d" src="img/zine/hand/${f}.webp" alt="${p.kind === 'guide' ? { turtle: '龜', snake: '蛇' }[f] + '說' : ''}"></div>`;
-  const pic = p.song ? song(p.song) : p.kind === 'text' || p.img ? p.spot ? `<div class="im sp"><img class="d" src="img/zine/spot/${p.spot}.webp" alt=""></div>` : `<div class="im">${photo('story', p.img, s.id + p.img, CAP[p.img])}<img class="tp" src="img/zine/hand/tape${i % 3}.webp" alt="">${CAP[p.img] ? `<span class="cap">${CAP[p.img]}</span>` : ''}</div>` : art(p.kind === 'guide' ? S.guide : 's' + s.art);
+  const pic = p.kind === 'guide' && p.img ? `<div class="im gp">${photo('story', p.img, s.id + p.img, CAP[p.img])}<span class="cap">${CAP[p.img]}</span><img class="me" src="img/zine/hand/${S.guide}.webp" alt="${{ turtle: '龜', snake: '蛇' }[S.guide]}說"></div>` : p.song ? song(p.song) : p.kind === 'text' || p.img ? p.spot ? `<div class="im sp"><img class="d" src="img/zine/spot/${p.spot}.webp" alt=""></div>` : `<div class="im">${photo('story', p.img, s.id + p.img, CAP[p.img])}<img class="tp" src="img/zine/hand/tape${i % 3}.webp" alt="">${CAP[p.img] ? `<span class="cap">${CAP[p.img]}</span>` : ''}</div>` : art(p.kind === 'guide' ? S.guide : 's' + s.art);
   const words = {
     title: () => `<div class="lb">${s.lede}</div><h2 class="q">${p.text}</h2><p class="era">故事的時間：${p.when}</p><p class="x intro">${p.intro}</p>`,
     text: () => `<h2 class="hd2">${p.head}</h2><p class="x ${p.spot ? 'solo' : ''}">${p.text}</p>`,

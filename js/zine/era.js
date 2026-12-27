@@ -11,9 +11,9 @@ const TIMES = [
   ['1945–今天', '中華民國時期', '日本於二戰戰敗，中華民國政府接管台灣。', '#3f7a4e', '<path class="f" d="M8 17h20v8q0 9-10 9T8 25Z"/><path d="M28 19q7 0 6 5t-7 5M14 12q-3-4 0-7M21 12q-3-4 0-7"/>'],
 ];
 const ERAS = [
-  ['1683–1895', 212, '清領時期', '#34526b', '從中國福建來的人在山裡種大菁，用它把布染成藍色。過溪沒有橋，山丘上還是樹林。後來，茶慢慢取代了藍色。'],
+  ['1683–1895', 212, '清領時期', '#34526b', '從中國福建來的人在這裡開墾，種一種叫大菁的植物，用葉子做藍色染料來賣。那時候溪上還沒有橋。後來大家改種茶，坪林才變成產茶的地方。'],
   ['1895–1945', 50, '日治時期', '#a5432c', '清朝打了敗仗，把台灣交給日本。五十年裡，溪上蓋起大橋，山丘上有了日本人拜神的神社，山坡種滿了茶。'],
-  ['1945–今天', 81, '中華民國時期', '#3f7a4e', '神社不見了，換成金色的觀音。1987 年下游蓋好水庫，坪林開始替台北守著水。2006 年隧道通車，小鎮安靜下來。'],
+  ['1945–今天', 81, '中華民國時期', '#3f7a4e', '神社不見了，換成金色的觀音。1987 年下游蓋好水庫，坪林開始替台北守著水。以前從台北開車去宜蘭，大家會停在坪林休息。2006 年雪山隧道通車，車子直接開過去，街上的客人就少了很多。'],
 ];
 const LAST = ERAS.length;
 let at = 0;
@@ -23,7 +23,7 @@ const seg = () => `<div class="seg">${[['台灣的時期', 59, '', '#6b4f7a'], .
 const first = () => `<div class="eraP"><button class="cover" id="skipEra">略過</button><div class="words tw"><h2>台灣歷史分期</h2><ol class="times">${TIMES.map(([y, n, s, c, d]) => `<li style="--c:${c}"><svg viewBox="0 0 40 40" aria-hidden="true">${d}</svg><div><b>${n}</b><span>${y}</span><p>${s}</p></div></li>`).join('')}</ol></div>${seg()}<button class="btn" id="eraNext">看坪林的變化</button></div>`;
 function page() {
   const [years, , rule, , text] = ERAS[at - 1];
-  return `<div class="eraP"><div class="eraI"><img src="img/zine/hand/era${at - 1}.webp" alt="${rule}的坪林，想像圖"><button class="cover" id="skipEra">略過</button><span class="cap">想像圖</span></div><div class="eraT"><h2>${years}</h2><b>${rule}的坪林</b><p>${text}</p></div>${seg()}<button class="btn" id="eraNext">${at < LAST ? '後來呢？' : '選一個嚮導'}</button></div>`;
+  return `<div class="eraP"><div class="eraI"><img src="img/zine/hand/era${at - 1}.webp" alt="${rule}的坪林，想像圖"><button class="cover" id="skipEra">略過</button><span class="cap">想像圖</span></div><div class="eraT"><h2>${years}</h2><b>${rule}的坪林</b><p>${text}</p></div>${seg()}<button class="btn" id="eraNext">${at < LAST ? '後來呢？' : '選你想聽的故事'}</button></div>`;
 }
 function draw() {
   box().innerHTML = at ? page() : first();

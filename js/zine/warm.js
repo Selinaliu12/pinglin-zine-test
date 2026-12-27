@@ -5,7 +5,7 @@ import { files } from './reveal.js';
 let held = new Map(), queue = [], busy = 0; // held 留著圖，換頁時瀏覽器不用再問一次伺服器
 const hand = f => `img/zine/hand/${f}.webp`;
 const list = (s, from) => {
-  const road = (ROAD[s.id]?.meets || []).filter(m => m.img).map(m => `img/zine/road/${m.img}.webp`);
+  const road = (ROAD[s.id]?.meets || []).flatMap(m => [m.img && `road/${m.img}`, m.more && `road/${m.more[0]}`, m.spot && `spot/${m.spot}`]).filter(Boolean).map(f => `img/zine/${f}.webp`);
   const way = [`img/zine/way/${s.way.img}-draw.webp`, `img/zine/way/${s.way.img}.webp`];
   const page = s.pages.map(p => (p.spot ? [`img/zine/spot/${p.spot}.webp`] : p.img ? files(p.img) : []));
   // 從正在看的那一頁往後抓，前面的排最後
