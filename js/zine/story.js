@@ -6,6 +6,7 @@ import { files, photo, watch } from './reveal.js';
 import { warm } from './warm.js';
 import { song, stopSong } from './song.js';
 import { flip, hand, peek, finishFlip, flipState } from './flip.js';
+import { doors } from './local.js';
 export const MUTE = '這個瀏覽器唸不出來，先用看的';
 let onStamp = () => {}, reading = false, token = 0, touched = false;
 const box = () => $('#book');
@@ -25,7 +26,7 @@ export function draw() {
     text: () => `<h2 class="hd2">${p.head}</h2><p class="x ${p.spot ? 'solo' : ''}">${p.text}</p>`,
     ask: () => `<div class="lb">想一想</div><p class="q ${p.text.length > 60 ? 'long' : ''}">${p.text}</p>`,
     guide: () => `<p class="x bub">${p.text}</p>`,
-    act: () => `<div class="lb">現在試試</div><p class="q">${p.text}</p>${p.out ? `<p class="x out">${p.out}</p>` : ''}`,
+    act: () => `<div class="lb">現在試試</div><p class="q">${p.text}</p>${p.out ? `<p class="x out">${p.out}</p>` : ''}${doors(s.id)}`,
   }[p.kind]();
   const next = p.kind === 'title' ? '開始' : p.kind === 'ask' ? '想知道' : last ? (S.done[s.id] ? '去下一站' : '蓋章') : '下一頁';
   box().innerHTML = `<div class="pl"><div class="bar" aria-label="第 ${i + 1} 頁，共 ${P.length} 頁">${P.map((_, k) => `<i class="${k <= i ? 'on' : ''}"></i>`).join('')}</div><div class="top"><button id="toMap">‹ 地圖</button><span>${s.no}　${s.zh}</span><button id="au" aria-pressed="${reading}">${reading ? '停止' : '用聽的'}</button></div>${pic}<div class="words">${words}</div><div class="nav2"><button class="btn l" id="pv" ${i ? '' : 'disabled'}>上一頁</button><button class="btn" id="nx">${next}</button></div></div>`;
@@ -42,8 +43,8 @@ export function draw() {
 const listen = () => { reading = true; hush(); draw(); watch(box()); speak(); };
 // 保坪宮是別人拜拜的地方：確認戴了耳機才唸。路上和故事共用，打開別站的故事才重新問
 let earphones = false;
-export function askFirst(ok) {
-  if (stop().id !== 'p6' || earphones) { ok(); return; }
+export function askFirst(ok, id = stop().id) {
+  if (id !== 'p6' || earphones) { ok(); return; }
   const d = $('#ask'); $('#askYes').onclick = () => { earphones = true; d.close(); ok(); }; $('#askNo').onclick = () => d.close();
   d.showModal();
 }

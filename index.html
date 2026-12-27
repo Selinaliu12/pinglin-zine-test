@@ -12,9 +12,11 @@
 <link rel="preload" as="image" href="img/zine/hand/street.webp" fetchpriority="high">
 <link rel="modulepreload" href="js/zine/era.js">
 <link rel="modulepreload" href="js/zine/flip.js">
+<link rel="modulepreload" href="js/zine/goods.js">
 <link rel="modulepreload" href="js/zine/guide.js">
 <link rel="modulepreload" href="js/zine/home.js">
 <link rel="modulepreload" href="js/zine/layout.js">
+<link rel="modulepreload" href="js/zine/local.js">
 <link rel="modulepreload" href="js/zine/main.js">
 <link rel="modulepreload" href="js/zine/map.js">
 <link rel="modulepreload" href="js/zine/mine.js">
@@ -34,6 +36,8 @@
 <link rel="modulepreload" href="data/zine.js">
 <link rel="modulepreload" href="data/zine-legs.js">
 <link rel="modulepreload" href="data/zine-road.js">
+<link rel="modulepreload" href="data/local.js">
+<link rel="modulepreload" href="data/goods.js">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="rough" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".06" numOctaves="2" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.6" result="s"/><feTurbulence type="fractalNoise" baseFrequency=".5" numOctaves="2" seed="8"/><feColorMatrix values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 3.4 0 0 -.75" result="g"/><feComposite in="s" in2="g" operator="in"/></filter></svg>
@@ -49,18 +53,21 @@
   <section class="screen map" id="s-map"><button class="cover" id="cover">‹ 封面</button><div class="mapScroll"><div id="mapArt"><p class="wait">正在打開地圖</p></div></div><div class="mc" id="mapCard"></div></section>
   <section class="screen" id="s-way"><div class="way" id="way"></div></section>
   <section class="screen" id="s-story"><div class="book" id="book"></div></section>
+  <section class="screen" id="s-local"><div class="book" id="localBook"></div></section>
   <section class="screen" id="s-next"><div class="next" id="next"></div></section>
   <section class="screen" id="s-zine"><div class="book" id="zineBook" data-folds="4"></div></section>
   <section class="screen" id="s-wall"><div class="wall"><header class="mast2"><h2>坪林分享牆</h2><p>來過的人，留下的照片和一兩句話。</p><p class="mut" id="wallNote" role="status"></p></header><div class="board" id="board"></div><button class="lk" id="wallMore" hidden>再看更多</button></div><button class="btn" id="pinNew">放上我的照片</button></section>
+  <section class="screen" id="s-goods"><div class="goods" id="goods"></div></section>
   <section class="screen" id="s-pass"><div class="pass" id="pass"></div></section>
   <section class="screen mine" id="s-mine"><div class="top"><button id="mineBack">‹ 坪林誌</button><span>我的那一頁</span></div><div class="page" id="page"><img id="pageImg" alt=""><p id="pageEmpty">這一頁還空著。<br>放幾張今天拍的照片，<br>再寫一句話。</p></div><p class="note" id="mineNote"></p><div class="tools"><button class="btn l" id="addPic">放照片</button><button class="btn l" id="addWords">寫幾句話</button><button class="btn l" id="again">換一種排法</button><button class="btn" id="savePage">存成圖片</button></div><input type="file" id="files" accept="image/*" multiple hidden></section>
   <section class="screen" id="s-set"><div class="scr set" id="set"></div></section>
   <section class="screen" id="s-credits"><div class="scr set" id="credits"></div></section>
-  <nav class="tabs" id="tabs"><button data-tab="map">地圖</button><button data-tab="zine">坪林誌</button><button data-tab="pass">護照</button><button data-tab="wall">分享牆</button></nav>
+  <nav class="tabs" id="tabs"><button data-tab="map">地圖</button><button data-tab="zine">坪林誌</button><button data-tab="goods">好物</button><button data-tab="pass">護照</button><button data-tab="wall">分享牆</button></nav>
   <dialog id="ask" aria-labelledby="askT"><h2 id="askT">戴上耳機了嗎？</h2><p>這一站在廟裡，有人正在拜拜。請用耳機聽，不要放出聲音。</p><button class="btn" id="askYes">戴好了</button><button class="btn l" id="askNo">先用看的</button></dialog>
   <dialog id="pics" aria-labelledby="picsT"><h2 id="picsT">這一頁的照片</h2><p>最多六張，點 × 拿掉。</p><div class="thumbs" id="thumbs"></div><button class="btn" id="picsOk">排好了</button></dialog>
   <dialog id="words" aria-labelledby="wordsT"><form method="dialog" id="wordsForm"><h2 id="wordsT">今天想記住什麼？</h2><p>最多四句，一格一句。</p><input maxlength="24" aria-label="第一句"><input maxlength="24" aria-label="第二句"><input maxlength="24" aria-label="第三句"><input maxlength="24" aria-label="第四句"><button class="btn">幫我排版</button></form></dialog>
   <dialog id="card" class="cardD" aria-label="一張照片"></dialog>
+  <dialog id="good" class="cardD" aria-labelledby="goodT"></dialog>
   <dialog id="pin" class="cardD" aria-labelledby="pinT"><form id="pinForm"><h2 id="pinT">放一張照片</h2><button type="button" id="pinPic" class="pick"></button><input type="file" id="pinFile" accept="image/*" hidden><label>寫一兩句話<textarea id="pinText" maxlength="60" rows="2" placeholder="今天在坪林，我記得……"></textarea></label><div class="duo"><label>在哪裡<select id="pinPlace"></select></label><label>名字（可以不寫）<input id="pinName" maxlength="12" autocomplete="off"></label></div><label class="yes"><input type="checkbox" id="pinYes">照片裡的人都同意貼出來</label><p class="mut" id="pinSay"></p><p class="err" id="pinErr" role="alert"></p><button class="btn" id="pinOk">貼上去</button><button type="button" class="lk" id="pinNo">先不要</button></form></dialog>
   <dialog id="restart" aria-labelledby="restartT"><h2 id="restartT">要重新開始嗎？</h2><p id="restartSay"></p><button class="btn l" id="restartYes">清掉，重新開始</button><button class="btn" id="restartNo">先不要</button></dialog>
   <div class="toast" id="toast" role="status"></div>
