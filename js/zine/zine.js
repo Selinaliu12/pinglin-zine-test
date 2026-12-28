@@ -1,4 +1,4 @@
-// 坪林誌：蓋一個章，打開一篇。後面還有坪林好店和《走水》，在家也能先看。目錄和文章之間可以用手翻
+// 坪林誌：蓋一個章，打開一篇。最上面可以切到坪林好店，在家也能先看。目錄和文章之間可以用手翻
 import { CAP, STOPS } from '../../data/zine.js';
 import { SHOPS, ZOU } from '../../data/shops.js';
 import { S, MAIN, count } from './store.js';
@@ -9,20 +9,29 @@ import { flip, hand, finishFlip, flipState } from './flip.js';
 import { nextStop, pick } from './map.js';
 import { day } from './pass.js';
 import { learned, roadNotes, roadSrc } from './road.js';
-import { EXTRA, art, isExtra, shopPage, zouCard, zouPage } from './shop.js';
+import { art, isExtra, shopOf, shopPage, zouCard, zouPage } from './shop.js';
 import { hide } from './kitty.js';
-let at = '', from = ''; // at 是哪一篇的代號，空的是目錄；from 是從哪個畫面點進店家的
+let at = '', from = ''; // at 是哪一篇的代號，空的是坪林誌目錄，shops 是好店目錄；from 是從哪個畫面點進店家的
 const BACK = { way: '回到路上', map: '地圖', next: '返回' };
-const box = () => $('#zineBook'), opened = () => [...STOPS.filter(s => S.done[s.id]).map(s => s.id), ...EXTRA];
+const SH = 'shops', inShops = id => id === SH || !!shopOf(id), home = id => (inShops(id) ? SH : ''); // 每一篇回到自己的目錄
+const box = () => $('#zineBook'), list = id => (inShops(id) ? [SH, ...SHOPS.map(x => x.id)] : ['', ...STOPS.filter(s => S.done[s.id]).map(s => s.id), ZOU.id]);
+const mast = on => `<div class="mast two" role="tablist">${[['', '坪林誌'], [SH, '坪林好店']].map(([k, t]) => `<button role="tab" data-sw="${k}" aria-selected="${k === on}">${t}</button>`).join('')}</div>`;
 const scroller = () => $(':scope > .scr', box()), hashOf = id => (id ? '#zine-' + id : '#zine');
 const row = (id, img, name, small, on = true) => `<button class="ti ${on ? 'on' : ''}" data-t="${id}"><img src="${img}" alt=""><span>${name}<small>${small}</small></span></button>`;
 
 function toc() {
   const n = count();
-  box().innerHTML = `<div class="scr toc"><div class="mast"><h2>坪林誌</h2></div><p class="why">${n === MAIN ? '七篇都打開了，這本是你的。' : `走過一站，打開一篇，還差 ${MAIN - n} 篇。`}後面的店家現在就能看。</p>${STOPS.map(s => row(s.id, `img/zine/hand/s${s.art}.webp`, s.title, S.done[s.id] ? `${s.zh}，${day(S.done[s.id])} 走過` : `到${s.zh}蓋章就會打開`, S.done[s.id])).join('')}
-<h3 class="part">坪林好店</h3><p class="partS">點進去看有什麼好吃、好買、好玩的。</p><div class="shopsT">${SHOPS.map(x => `<button data-t="${x.id}"><img src="${art(x)}" alt=""><small>${x.kind}</small><b>${x.name}</b><em>${x.title}</em>${x.pick ? `<i>${x.pick.k}　${x.pick.n}</i>` : ''}</button>`).join('')}</div>
+  box().innerHTML = `<div class="scr toc">${mast('')}<p class="why">${n === MAIN ? '七篇都打開了，這本是你的。' : `走過一站，打開一篇，還差 ${MAIN - n} 篇。`}</p>${STOPS.map(s => row(s.id, `img/zine/hand/s${s.art}.webp`, s.title, S.done[s.id] ? `${s.zh}，${day(S.done[s.id])} 走過` : `到${s.zh}蓋章就會打開`, S.done[s.id])).join('')}
 <h3 class="part">坪林的雜誌</h3>${row(ZOU.id, 'img/zine/shop/zoushui.svg', ZOU.title, '《走水》，坪林年輕人做的地方誌')}
 <h3 class="part">你自己的</h3>${row('mine', 'img/zine/hand/tape0.webp', '我的那一頁', '放照片、寫幾句話，排成一張拼貼')}</div>`;
+  taps();
+}
+function shopToc() {
+  box().innerHTML = `<div class="scr toc">${mast(SH)}<p class="why">點進去看有什麼好吃、好買、好玩的。</p><div class="shopsT">${SHOPS.map(x => `<button data-t="${x.id}"><img src="${art(x)}" alt=""><small>${x.kind}</small><b>${x.name}</b><em>${x.title}</em>${x.pick ? `<i>${x.pick.k}　${x.pick.n}</i>` : ''}</button>`).join('')}</div></div>`;
+  taps();
+}
+function taps() {
+  $$('[data-sw]', box()).forEach(b => { b.onclick = () => { if (flipState.swiped || b.dataset.sw === at) return; finishFlip(); history.replaceState(null, '', hashOf(b.dataset.sw)); draw(b.dataset.sw); watch(box()); }; });
   $$('[data-t]', box()).forEach(b => { b.onclick = () => {
     if (flipState.swiped) return; const id = b.dataset.t;
     if (id === 'mine') location.hash = 'mine';
@@ -39,17 +48,16 @@ function article(id) {
 }
 function draw(id) {
   at = id;
-  if (!id) toc(); else if (isExtra(id)) { const b = BACK[from] || '目錄'; box().innerHTML = id === ZOU.id ? zouPage(b) : shopPage(id, b); } else article(id);
-  const b = $('#toToc'); if (b) b.onclick = () => { if (flipState.swiped) return; if (isExtra(id) && BACK[from]) { location.hash = from; return; } history.replaceState(null, '', '#zine'); go('', -1); };
+  if (!id) toc(); else if (id === SH) shopToc(); else if (isExtra(id)) { const b = BACK[from] || (id === ZOU.id ? '目錄' : '坪林好店'); box().innerHTML = id === ZOU.id ? zouPage(b) : shopPage(id, b); } else article(id);
+  const b = $('#toToc'); if (b) b.onclick = () => { if (flipState.swiped) return; if (isExtra(id) && BACK[from]) { location.hash = from; return; } history.replaceState(null, '', hashOf(home(id))); go(home(id), -1); };
 }
 function go(id, dir) { finishFlip(); flip(box(), () => draw(id), dir); }
 
-export function open(id = '', prev = '') { if (prev) from = isExtra(id) ? (prev === 'tea' ? from : prev) : ''; draw(S.done[id] && STOPS.some(s => s.id === id) || isExtra(id) ? id : ''); watch(box()); }
+export function open(id = '', prev = '') { if (prev) from = isExtra(id) ? (prev === 'tea' ? from : prev) : ''; draw(S.done[id] && STOPS.some(s => s.id === id) || isExtra(id) || id === SH ? id : ''); watch(box()); }
 export function init() {
   hand(box(), dir => {
-    const L = opened(), k = L.indexOf(at), was = at, top = scroller().scrollTop;
-    const to = dir > 0 ? L[k + 1] : k < 0 ? null : k > 0 ? L[k - 1] : '';
+    const L = list(at), was = at, to = L[L.indexOf(at) + dir], top = scroller().scrollTop;
     if (to == null) return null;
-    return { draw: () => draw(to), undo() { draw(was); scroller().scrollTop = top; }, after() { if (location.hash.startsWith('#zine')) history[was ? 'replaceState' : 'pushState'](null, '', hashOf(to)); } };
+    return { draw: () => draw(to), undo() { draw(was); scroller().scrollTop = top; }, after() { if (location.hash.startsWith('#zine')) history[was && was !== SH ? 'replaceState' : 'pushState'](null, '', hashOf(to)); } };
   });
 }
