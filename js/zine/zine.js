@@ -1,4 +1,4 @@
-// 坪林誌：蓋一個章，打開一篇。後面還有路上的店和《走水》，在家也能先看。目錄和文章之間可以用手翻
+// 坪林誌：蓋一個章，打開一篇。後面還有坪林好店和《走水》，在家也能先看。目錄和文章之間可以用手翻
 import { CAP, STOPS } from '../../data/zine.js';
 import { SHOPS, ZOU } from '../../data/shops.js';
 import { S, MAIN, count } from './store.js';
@@ -20,8 +20,8 @@ const row = (id, img, name, small, on = true) => `<button class="ti ${on ? 'on' 
 function toc() {
   const n = count();
   box().innerHTML = `<div class="scr toc"><div class="mast"><h2>坪林誌</h2></div><p class="why">${n === MAIN ? '七篇都打開了，這本是你的。' : `走過一站，打開一篇，還差 ${MAIN - n} 篇。`}後面的店家現在就能看。</p>${STOPS.map(s => row(s.id, `img/zine/hand/s${s.art}.webp`, s.title, S.done[s.id] ? `${s.zh}，${day(S.done[s.id])} 走過` : `到${s.zh}蓋章就會打開`, S.done[s.id])).join('')}
-<h3 class="part">路上的店</h3><div class="shopsT">${SHOPS.map(x => `<button data-t="${x.id}"><img src="${art(x)}" alt=""><small>${x.kind}</small><b>${x.name}</b><em>${x.title}</em></button>`).join('')}</div>
-<h3 class="part">坪林的另一本誌</h3>${row(ZOU.id, 'img/zine/shop/zoushui.svg', ZOU.title, '《走水》，坪林年輕人做的地方誌')}
+<h3 class="part">坪林好店</h3><p class="partS">點進去看有什麼好吃、好買、好玩的。</p><div class="shopsT">${SHOPS.map(x => `<button data-t="${x.id}"><img src="${art(x)}" alt=""><small>${x.kind}</small><b>${x.name}</b><em>${x.title}</em>${x.pick ? `<i>${x.pick.k}　${x.pick.n}</i>` : ''}</button>`).join('')}</div>
+<h3 class="part">坪林的雜誌</h3>${row(ZOU.id, 'img/zine/shop/zoushui.svg', ZOU.title, '《走水》，坪林年輕人做的地方誌')}
 <h3 class="part">你自己的</h3>${row('mine', 'img/zine/hand/tape0.webp', '我的那一頁', '放照片、寫幾句話，排成一張拼貼')}</div>`;
   $$('[data-t]', box()).forEach(b => { b.onclick = () => {
     if (flipState.swiped) return; const id = b.dataset.t;
@@ -45,8 +45,6 @@ function draw(id) {
 function go(id, dir) { finishFlip(); flip(box(), () => draw(id), dir); }
 
 export function open(id = '', prev = '') { if (prev) from = isExtra(id) ? (prev === 'tea' ? from : prev) : ''; draw(S.done[id] && STOPS.some(s => s.id === id) || isExtra(id) ? id : ''); watch(box()); }
-// 換嚮導：留在同一篇、同一個位置
-export function redraw() { const top = scroller()?.scrollTop || 0; draw(at); scroller().scrollTop = top; watch(box()); }
 export function init() {
   hand(box(), dir => {
     const L = opened(), k = L.indexOf(at), was = at, top = scroller().scrollTop;

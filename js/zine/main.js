@@ -60,7 +60,7 @@ $('#toHome').onclick = () => { location.hash = 'home'; };
 story.init(); era.init(); zine.init(); mine.init(); wall.init(); local.init();
 initDuo(() => {
   finishFlip(); story.stopReading(); showDuo(was);
-  if (was === 'zine') zine.redraw(); else if (was === 'way' || was === 'next') { const v = $(was === 'way' ? '.wayIn' : '#next'), top = v.scrollTop; DRAW[was](); $(was === 'way' ? '.wayIn' : '#next').scrollTop = top; } else DRAW[was]();
+  if (was === 'way' || was === 'next') { const v = $(was === 'way' ? '.wayIn' : '#next'), top = v.scrollTop; DRAW[was](); $(was === 'way' ? '.wayIn' : '#next').scrollTop = top; } else DRAW[was]();
 });
 addEventListener('hashchange', show);
 show();

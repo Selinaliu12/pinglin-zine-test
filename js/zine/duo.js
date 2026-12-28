@@ -1,4 +1,4 @@
-// 右上角的龜和蛇：點誰就換誰陪。路線不變，走到哪一頁也不變
+// 右上角的龜和蛇：點誰就換誰陪。路線不變。只在逛的時候出現，看坪林誌、店家、護照的時候不出現
 import { STOPS } from '../../data/zine.js';
 import { S, save } from './store.js';
 import { $, $$ } from './util.js';
@@ -6,7 +6,7 @@ import { sfx } from './sound.js';
 import { pages } from './story.js';
 import { flipState } from './flip.js';
 const WHO = { turtle: '龜', snake: '蛇' };
-const ON = ['map', 'way', 'story', 'next', 'pass', 'zine', 'seal'];
+const ON = ['map', 'way', 'story', 'next', 'seal'] // 地圖、走路、聽故事、蓋章後；拓印要選龜或蛇，也留著;
 export function showDuo(n) {
   const el = $('#duo'); el.hidden = !ON.includes(n); el.dataset.n = n;
   $$('button', el).forEach(b => b.setAttribute('aria-checked', b.dataset.d === S.guide));
